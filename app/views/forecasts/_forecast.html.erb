@@ -1,0 +1,61 @@
+<%# locals: (forecast:) %>
+<% descriptor = l(forecast.target_week, format: :long) %>
+<article id="<%= dom_id(forecast) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, forecast, with: ForecastPolicy) %>
+          <%= render "shared/ui/edit", url: edit_forecast_path(forecast), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, forecast, with: ForecastPolicy) %>
+          <%= render "shared/ui/destroy", url: forecast_path(forecast),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Forecast.human_attribute_name(:crop) %></dt>
+        <dd class="whitespace-normal"><% crop = forecast.crop %>
+      <% if crop %>
+
+        <% if allowed_to?(:read?, crop, with: CropPolicy) %>
+
+          <% if allowed_to?(:read?, crop, with: CropPolicy) %>
+            <%= link_to crop.variety.name, crop_path(crop) %>
+          <% else %>
+            <%= crop.variety.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Forecast.human_attribute_name(:stems_p10) %></dt>
+        <dd class="whitespace-pre-wrap"><%= forecast.stems_p10 %></dd>
+      </div>
+      <div>
+        <dt><%= Forecast.human_attribute_name(:stems_p50) %></dt>
+        <dd class="whitespace-pre-wrap"><%= forecast.stems_p50 %></dd>
+      </div>
+      <div>
+        <dt><%= Forecast.human_attribute_name(:stems_p90) %></dt>
+        <dd class="whitespace-pre-wrap"><%= forecast.stems_p90 %></dd>
+      </div>
+      <div>
+        <dt><%= Forecast.human_attribute_name(:issued_on) %></dt>
+        <dd class="whitespace-pre-wrap"><%= l(forecast.issued_on, format: :long) %></dd>
+      </div>
+      <div>
+        <dt><%= Forecast.human_attribute_name(:model_version) %></dt>
+        <dd class="whitespace-pre-wrap"><%= forecast.model_version %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

@@ -1,0 +1,30 @@
+<%# locals: (forecast:, dom_prefix: :list) %>
+<li id="<%= dom_id(forecast, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= Forecast.human_attribute_name(:target_week) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, forecast, with: ForecastPolicy) %>
+          <%= link_to l(forecast.target_week, format: :long), forecast_path(forecast), class: "record-link" %>
+        <% else %>
+          <%= l(forecast.target_week, format: :long) %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Forecast.human_attribute_name(:stems_p10) %></dt>
+          <dd class="whitespace-pre-wrap"><%= forecast.stems_p10 %></dd>
+        </div>
+        <div>
+          <dt><%= Forecast.human_attribute_name(:stems_p50) %></dt>
+          <dd class="whitespace-pre-wrap"><%= forecast.stems_p50 %></dd>
+        </div>
+        <div>
+          <dt><%= Forecast.human_attribute_name(:stems_p90) %></dt>
+          <dd class="whitespace-pre-wrap"><%= forecast.stems_p90 %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

@@ -1,0 +1,55 @@
+<% navigation_account = current_account %>
+
+<nav aria-label="<%= t(".label") %>">
+  <ul class="flex flex-wrap items-center gap-1">
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("crops.index.heading"), crops_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "crops")} %>
+      </li>
+    <% end %>
+    <% if navigation_account&.admin? %>
+      <li>
+        <%= link_to t("growers.index.heading"), growers_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "growers")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("farms.index.heading"), farms_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "farms")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t("varieties.index.heading"), varieties_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "varieties")} %>
+      </li>
+    <% end %>
+    <% if navigation_account %>
+      <li>
+        <%= link_to t(".account"), account_path,
+          class: "btn", data: {variant: "ghost", size: "sm"},
+          aria: {current: ("page" if controller_path.split("/").first == "accounts")} %>
+      </li>
+    <% end %>
+    <% if request.env.key?("rodauth") %>
+      <% if navigation_account %>
+        <li>
+          <%= button_to t(".sign_out"), rodauth.logout_path,
+            method: :post, class: "btn", data: {variant: "ghost", size: "sm"}, form: {data: {turbo: false}} %>
+        </li>
+      <% else %>
+        <li>
+          <%= link_to t(".sign_in"), rodauth.login_path,
+            class: "btn", data: {variant: "ghost", size: "sm"},
+            aria: {current: ("page" if request.path == rodauth.login_path)} %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</nav>

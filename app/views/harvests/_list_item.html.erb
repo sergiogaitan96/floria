@@ -1,0 +1,26 @@
+<%# locals: (harvest:, dom_prefix: :list) %>
+<li id="<%= dom_id(harvest, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= Harvest.human_attribute_name(:harvest_date) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, harvest, with: HarvestPolicy) %>
+          <%= link_to l(harvest.harvest_date, format: :long), harvest_path(harvest), class: "record-link" %>
+        <% else %>
+          <%= l(harvest.harvest_date, format: :long) %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Harvest.human_attribute_name(:stems) %></dt>
+          <dd class="whitespace-pre-wrap"><%= harvest.stems %></dd>
+        </div>
+        <div>
+          <dt><%= Harvest.human_attribute_name(:grade) %></dt>
+          <dd class="whitespace-pre-wrap"><%= enum_label(harvest, :grade) %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

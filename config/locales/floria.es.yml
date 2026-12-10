@@ -1,0 +1,116 @@
+---
+es:
+  activerecord:
+    errors:
+      models:
+        scan:
+          attributes:
+            stage_counts:
+              counts_per_stage: 'debe indicar un conteo entero, cero o mayor, por cada etapa de floración, por ejemplo {"tight_bud": 420}'
+        membership:
+          attributes:
+            user:
+              already_on_a_team: ya pertenece al equipo de un productor
+  yields:
+    week_of: Semana del %{date}
+    stems:
+      one: "%{stems} tallo"
+      other: "%{stems} tallos"
+    stages:
+      tight_bud: Botón cerrado
+      color_showing: Mostrando color
+      open: Abierta
+    forecast_vs_actual:
+      heading: Pronóstico vs. real
+      legend: La franja sombreada va del pronóstico bajo (P10) al alto (P90), la línea marca los tallos esperados (P50) y la barra muestra los tallos cortados.
+      expected: esperado %{p50} (%{p10}–%{p90})
+      no_forecast: sin pronóstico
+      cut:
+        one: "%{stems} tallo cortado"
+        other: "%{stems} tallos cortados"
+      not_cut: aún sin cortar
+      empty: Aún no hay pronósticos ni cosechas.
+      latest_scan_html: 'Último escaneo analizado (%{date}): <strong>%{stems} tallos</strong> listos, o casi listos, para cortar.'
+    weekly:
+      heading: Semana a semana, todas las camas
+      week: Semana
+      expected: Esperado
+      cut: Cortado
+      by_bed: Por cama
+      empty: No hay pronósticos ni cosechas en las últimas 8 semanas ni en las próximas 12.
+    overview:
+      label: Esta semana en tus cultivos
+      expected_this_week: Esperado esta semana
+      week_of_all_crops: Semana del %{date}, todos los cultivos
+      cut_last_week: Cortado la semana pasada
+      range_all_grades: "%{from}–%{to}, todos los grados"
+      scans_waiting: Escaneos en espera
+      scans_waiting_hint: En espera de análisis o analizándose
+    variety:
+      summary: Resumen de la variedad
+      expected_next_two_weeks: Esperado, esta semana y la próxima
+      all_beds_p50: Todas las camas, esperado (P50)
+      cut_so_far: Cortado hasta ahora
+      all_grades: Todos los grados
+      beds: Camas
+    bed:
+      this_season: Esta temporada
+      forecast_to_date: Pronosticado a la fecha
+      cut_to_date: Cortado a la fecha
+      stems_per_m2: Tallos cortados por m²
+      premium_share: Porcentaje de primera
+  farms:
+    greenhouses:
+      beds_in: Camas en %{greenhouse}
+      no_beds: Aún no hay camas
+    index:
+      new_action: Agregar finca
+  languages:
+    label: Idioma
+    short:
+      en: EN
+      es: ES
+    name:
+      en: English
+      es: Español
+  authentication:
+    login_label: Correo electrónico
+  varieties:
+    index:
+      new_action: Agregar variedad
+  activemodel:
+    models:
+      staff_invitation: Miembro del equipo
+    attributes:
+      staff_invitation:
+        name: Nombre
+        email: Correo electrónico
+        temporary_password: Contraseña temporal
+        language: Idioma
+    errors:
+      models:
+        staff_invitation:
+          attributes:
+            email:
+              already_on_a_team: pertenece a alguien que ya está en el equipo de un productor
+  accounts:
+    show:
+      team:
+        heading: Equipo · %{grower}
+        add: Agregar personal de campo
+        remove: Quitar
+        remove_confirmation: "¿Quitar a %{name} del equipo?"
+        remove_description: Ya no verá las fincas ni los cultivos de este productor. Las cosechas y los escaneos que registró se conservan.
+    team_members:
+      new:
+        title: Agregar personal de campo
+        heading: Agregar personal de campo
+        description: Se une a %{grower} como personal de campo y puede registrar cosechas y escaneos.
+        errors: Corrige los campos marcados
+        temporary_password_hint: Al menos %{minimum} caracteres. Compártela con la persona; podrá cambiarla desde su página de Cuenta. No hace falta si ya tiene una cuenta de FlorIA.
+        submit: Agregar al equipo
+        cancel: Cancelar
+      create:
+        success: "%{name} se unió al equipo."
+      destroy:
+        success: "%{name} ya no está en el equipo."

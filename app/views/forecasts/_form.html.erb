@@ -1,0 +1,38 @@
+<%# locals: (forecast:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, forecast].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: forecast.errors,
+    field_ids: {target_week: form.field_id(:target_week), stems_p10: form.field_id(:stems_p10), stems_p50: form.field_id(:stems_p50), stems_p90: form.field_id(:stems_p90), issued_on: form.field_id(:issued_on), model_version: form.field_id(:model_version)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/date_field", form: form, attribute: :target_week,
+    label: forecast.class.human_attribute_name(:target_week),
+    value: forecast.target_week, required: true,
+    errors: forecast.errors.full_messages_for(:target_week) %>
+  <%= render "shared/ui/field", form:, attribute: :stems_p10 do |aria| %>
+    <%= form.label :stems_p10, class: "label" %>
+    <%= form.number_field :stems_p10, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :stems_p50 do |aria| %>
+    <%= form.label :stems_p50, class: "label" %>
+    <%= form.number_field :stems_p50, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :stems_p90 do |aria| %>
+    <%= form.label :stems_p90, class: "label" %>
+    <%= form.number_field :stems_p90, step: 1, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/date_field", form: form, attribute: :issued_on,
+    label: forecast.class.human_attribute_name(:issued_on),
+    value: forecast.issued_on, required: true,
+    errors: forecast.errors.full_messages_for(:issued_on) %>
+  <%= render "shared/ui/field", form:, attribute: :model_version do |aria| %>
+    <%= form.label :model_version, class: "label" %>
+    <%= form.text_field :model_version, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

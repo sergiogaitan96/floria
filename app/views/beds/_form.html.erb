@@ -1,0 +1,22 @@
+<%# locals: (bed:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, bed].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: bed.errors,
+    field_ids: {identifier: form.field_id(:identifier), area_m2: form.field_id(:area_m2)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :identifier do |aria| %>
+    <%= form.label :identifier, class: "label" %>
+    <%= form.text_field :identifier, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :area_m2 do |aria| %>
+    <%= form.label :area_m2, class: "label" %>
+    <%= form.number_field :area_m2, step: :any, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

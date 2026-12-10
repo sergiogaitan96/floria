@@ -1,0 +1,45 @@
+<%# locals: (bed:) %>
+<% descriptor = bed.identifier %>
+<article id="<%= dom_id(bed) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, bed, with: BedPolicy) %>
+          <%= render "shared/ui/edit", url: edit_bed_path(bed), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, bed, with: BedPolicy) %>
+          <%= render "shared/ui/destroy", url: bed_path(bed),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Bed.human_attribute_name(:area_m2) %></dt>
+        <dd class="whitespace-pre-wrap"><%= bed.area_m2 %></dd>
+      </div>
+      <div>
+        <dt><%= Bed.human_attribute_name(:greenhouse) %></dt>
+        <dd class="whitespace-normal"><% greenhouse = bed.greenhouse %>
+      <% if greenhouse %>
+
+        <% if allowed_to?(:read?, greenhouse, with: GreenhousePolicy) %>
+
+          <% if allowed_to?(:read?, greenhouse, with: GreenhousePolicy) %>
+            <%= link_to greenhouse.identifier, greenhouse_path(greenhouse) %>
+          <% else %>
+            <%= greenhouse.identifier %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

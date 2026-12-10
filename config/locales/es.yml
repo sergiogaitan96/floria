@@ -1,0 +1,57 @@
+---
+es:
+  app_name: FlorIA
+  errors:
+    back_home: Volver al inicio
+    forbidden:
+      body: No tienes permiso para hacer esto.
+      code: '403'
+      heading: Acceso denegado
+    internal_error:
+      body: Disculpa las molestias. Inténtalo de nuevo más tarde.
+      code: '500'
+      heading: Algo salió mal
+    messages:
+      image: debe ser una imagen
+    not_found:
+      body: La página que buscas no existe o se movió.
+      code: '404'
+      heading: Página no encontrada
+    unprocessable:
+      body: No se pudo procesar el cambio. Revisa los datos e inténtalo de nuevo.
+      code: '422'
+      heading: Cambio rechazado
+  flash:
+    notifications: Notificaciones
+    dismiss: Cerrar
+  nav:
+    menu: Menú
+    close_menu: Cerrar menú
+    skip_to_content: Saltar al contenido principal
+    theme: Tema
+    theme_light: Claro
+    theme_dark: Oscuro
+    theme_system: Sistema
+  pwa:
+    description: "%{app_name}."
+  ui:
+    cancel: Cancelar
+    destroy:
+      label: Eliminar
+      title: "¿Eliminar este registro?"
+      description: Esta acción no se puede deshacer.
+    reference:
+      placeholder: Elige una opción…
+      search: Buscar %{label}
+      options: Opciones de %{label}
+      empty: No hay opciones que coincidan.
+      clear: Ninguno
+      searching: Buscando…
+      search_failed: No se pudieron cargar las opciones.
+    date:
+      open: Abrir el calendario de %{label}
+      calendar: Calendario de %{label}
+      previous: Mes anterior
+      next: Mes siguiente
+      today: Hoy
+      selected: Seleccionado

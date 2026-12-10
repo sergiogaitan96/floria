@@ -1,0 +1,30 @@
+<%# locals: (farm:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, farm].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: farm.errors,
+    field_ids: {name: form.field_id(:name), location: form.field_id(:location), lat: form.field_id(:lat), lon: form.field_id(:lon)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :name do |aria| %>
+    <%= form.label :name, class: "label" %>
+    <%= form.text_field :name, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :location do |aria| %>
+    <%= form.label :location, class: "label" %>
+    <%= form.text_field :location, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :lat do |aria| %>
+    <%= form.label :lat, class: "label" %>
+    <%= form.number_field :lat, step: :any, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :lon do |aria| %>
+    <%= form.label :lon, class: "label" %>
+    <%= form.number_field :lon, step: :any, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

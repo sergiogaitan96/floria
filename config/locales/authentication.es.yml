@@ -1,0 +1,26 @@
+---
+es:
+  shared:
+    main_navigation:
+      label: Navegación principal
+      sign_in: Iniciar sesión
+      sign_out: Cerrar sesión
+  rodauth:
+    change_password:
+      cancel: Cancelar
+    change_login:
+      email_guidance: Iniciarás sesión con tu nuevo correo en cuanto lo cambies.
+      new_email: Nuevo correo electrónico
+      current_password: Contraseña actual
+      cancel: Cancelar
+    change_login_page_title: Cambiar el correo electrónico
+    change_login_button: Cambiar correo
+    change_login_error_flash: No pudimos cambiar tu correo electrónico.
+    change_login_notice_flash: Tu correo electrónico se actualizó.
+  rodauth_mailer:
+    reset_password:
+      requested: 'Usa este enlace para restablecer la contraseña de tu cuenta:'
+      ignore: Si no pediste restablecer la contraseña, puedes ignorar este mensaje.
+    unlock_account:
+      requested: 'Usa este enlace para desbloquear tu cuenta:'
+      ignore: Si no pediste desbloquear tu cuenta, puedes ignorar este mensaje.

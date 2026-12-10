@@ -1,0 +1,80 @@
+<%# locals: (crop:) %>
+<%
+  descriptor = if allowed_to?(:read?, crop.variety, with: VarietyPolicy)
+    crop.variety.name
+  else
+    Crop.model_name.human
+  end
+%>
+<article id="<%= dom_id(crop) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+        <%= render "shared/ui/back", url: crops_path, label: t(".back") %>
+
+        <% if allowed_to?(:manage?, crop, with: CropPolicy) %>
+          <%= render "shared/ui/edit", url: edit_crop_path(crop), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, crop, with: CropPolicy) %>
+          <%= render "shared/ui/destroy", url: crop_path(crop),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Crop.human_attribute_name(:variety) %></dt>
+        <dd class="whitespace-normal"><% variety = crop.variety %>
+      <% if variety %>
+
+        <% if allowed_to?(:read?, variety, with: VarietyPolicy) %>
+
+          <% if allowed_to?(:read?, variety, with: VarietyPolicy) %>
+            <%= link_to variety.name, variety_path(variety) %>
+          <% else %>
+            <%= variety.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Crop.human_attribute_name(:bed) %></dt>
+        <dd class="whitespace-normal"><% bed = crop.bed %>
+      <% if bed %>
+
+        <% if allowed_to?(:read?, bed, with: BedPolicy) %>
+
+          <% if allowed_to?(:read?, bed, with: BedPolicy) %>
+            <%= link_to bed.identifier, bed_path(bed) %>
+          <% else %>
+            <%= bed.identifier %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Crop.human_attribute_name(:planting_date) %></dt>
+        <dd class="whitespace-pre-wrap"><%= l(crop.planting_date, format: :long) %></dd>
+      </div>
+      <div>
+        <dt><%= Crop.human_attribute_name(:ending_date) %></dt>
+        <dd class="whitespace-pre-wrap"><%= (crop.ending_date).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+      </div>
+      <div>
+        <dt><%= Crop.human_attribute_name(:planted_area_m2) %></dt>
+        <dd class="whitespace-pre-wrap"><%= crop.planted_area_m2 %></dd>
+      </div>
+      <div>
+        <dt><%= Crop.human_attribute_name(:notes) %></dt>
+        <dd class="whitespace-pre-wrap"><%= crop.notes %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

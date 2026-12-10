@@ -1,0 +1,35 @@
+<%# locals: (crop:, cancel_to:, crop_variety_id_options:, crop_variety_id_search_url:, parent_record: nil) %>
+<%= form_with model: [parent_record, crop].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: crop.errors,
+    field_ids: {variety: form.field_id(:variety_id), planting_date: form.field_id(:planting_date), ending_date: form.field_id(:ending_date), planted_area_m2: form.field_id(:planted_area_m2), notes: form.field_id(:notes)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/reference_field", form: form, attribute: :variety_id,
+    options: crop_variety_id_options, search_url: crop_variety_id_search_url,
+    label: crop.class.human_attribute_name(:variety),
+    value: crop.variety_id, required: true,
+    errors: crop.errors.full_messages_for(:variety) %>
+  <%= render "shared/ui/date_field", form: form, attribute: :planting_date,
+    label: crop.class.human_attribute_name(:planting_date),
+    value: crop.planting_date, required: true,
+    errors: crop.errors.full_messages_for(:planting_date) %>
+  <%= render "shared/ui/date_field", form: form, attribute: :ending_date,
+    label: crop.class.human_attribute_name(:ending_date),
+    value: crop.ending_date, required: false,
+    errors: crop.errors.full_messages_for(:ending_date) %>
+  <%= render "shared/ui/field", form:, attribute: :planted_area_m2 do |aria| %>
+    <%= form.label :planted_area_m2, class: "label" %>
+    <%= form.number_field :planted_area_m2, step: :any, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :notes do |aria| %>
+    <%= form.label :notes, class: "label" %>
+    <%= form.text_area :notes, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

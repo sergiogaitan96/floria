@@ -1,0 +1,18 @@
+<%# locals: (greenhouse:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, greenhouse].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: greenhouse.errors,
+    field_ids: {identifier: form.field_id(:identifier)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :identifier do |aria| %>
+    <%= form.label :identifier, class: "label" %>
+    <%= form.text_field :identifier, required: true, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="hotwire-native:sr-only">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= render "crops/form", crop: @crop, cancel_to: bed_crops_path(@bed),
+        parent_record: @bed, crop_variety_id_options: @crop_variety_id_options, crop_variety_id_search_url: new_bed_crop_variety_options_path(@bed) %>
+    </section>
+  </article>
+</section>

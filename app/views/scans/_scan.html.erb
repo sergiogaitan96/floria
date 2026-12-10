@@ -1,0 +1,88 @@
+<%# locals: (scan:) %>
+<% descriptor = l(scan.captured_at, format: :long) %>
+<article id="<%= dom_id(scan) %>" class="card scaffold-card">
+  <header class="record-header">
+    <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
+    <div class="record-toolbar">
+      <div class="content-actions">
+
+        <% if allowed_to?(:manage?, scan, with: ScanPolicy) %>
+          <%= render "shared/ui/edit", url: edit_scan_path(scan), label: t(".edit_action") %>
+        <% end %>
+
+        <% if allowed_to?(:destroy?, scan, with: ScanPolicy) %>
+          <%= render "shared/ui/destroy", url: scan_path(scan),
+            label: t(".delete_action"),
+            title: t(".delete_confirmation"), description: t(".delete_description"), size: "default" %>
+        <% end %>
+      </div>
+    </div>
+  </header>
+  <section>
+    <dl class="record-details">
+      <div>
+        <dt><%= Scan.human_attribute_name(:crop) %></dt>
+        <dd class="whitespace-normal"><% crop = scan.crop %>
+      <% if crop %>
+
+        <% if allowed_to?(:read?, crop, with: CropPolicy) %>
+
+          <% if allowed_to?(:read?, crop, with: CropPolicy) %>
+            <%= link_to crop.variety.name, crop_path(crop) %>
+          <% else %>
+            <%= crop.variety.name %>
+          <% end %>
+
+        <% end %>
+      <% end %></dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:source) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(scan, :source) %></dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:status) %></dt>
+        <dd class="whitespace-pre-wrap"><%= enum_label(scan, :status) %></dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:stems_ready_to_cut) %></dt>
+        <dd class="whitespace-pre-wrap"><%= scan.stems_ready_to_cut %></dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:stage_counts) %></dt>
+        <dd>
+          <% pairs = scan.stage_count_pairs %>
+          <% if pairs.any? %>
+            <% largest = [pairs.map(&:last).max, 1].max %>
+            <ul class="stage-counts">
+              <% pairs.each do |stage, count| %>
+                <li>
+                  <span><%= t("yields.stages.#{stage}", default: stage.to_s.humanize) %></span>
+                  <span class="stage-bar" aria-hidden="true"><span style="<%= "width: #{(count * 100.0 / largest).round}%" %>"></span></span>
+                  <span class="num"><%= number_with_delimiter(count) %></span>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <%= t("shared.values.missing") %>
+          <% end %>
+        </dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:model_version) %></dt>
+        <dd class="whitespace-pre-wrap"><%= scan.model_version %></dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:notes) %></dt>
+        <dd class="whitespace-pre-wrap"><%= scan.notes %></dd>
+      </div>
+      <div>
+        <dt><%= Scan.human_attribute_name(:captured_by) %></dt>
+        <dd class="whitespace-normal"><% captured_by = scan.captured_by %>
+      <% if captured_by %>
+        <%= captured_by.name %>
+      <% end %></dd>
+      </div>
+    </dl>
+  </section>
+</article>

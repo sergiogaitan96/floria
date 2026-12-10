@@ -1,0 +1,30 @@
+<%# locals: (harvest:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, harvest].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: harvest.errors,
+    field_ids: {harvest_date: form.field_id(:harvest_date), grade: form.field_id(:grade), stems: form.field_id(:stems), notes: form.field_id(:notes)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/date_field", form: form, attribute: :harvest_date,
+    label: harvest.class.human_attribute_name(:harvest_date),
+    value: harvest.harvest_date, required: true,
+    errors: harvest.errors.full_messages_for(:harvest_date) %>
+  <%= render "shared/ui/field", form:, attribute: :grade do |aria| %>
+    <%= form.label :grade, class: "label" %>
+    <%= form.select :grade, [[I18n.t("enums.harvest.grade.premium"), "premium"], [I18n.t("enums.harvest.grade.standard"), "standard"], [I18n.t("enums.harvest.grade.seconds"), "seconds"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :stems do |aria| %>
+    <%= form.label :stems, class: "label" %>
+    <%= form.number_field :stems, step: 1, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :notes do |aria| %>
+    <%= form.label :notes, class: "label" %>
+    <%= form.text_area :notes, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

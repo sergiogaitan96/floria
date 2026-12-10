@@ -1,0 +1,21 @@
+<%# locals: (scan_photo:, dom_prefix: :list) %>
+<li id="<%= dom_id(scan_photo, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-2">
+        <div>
+          <dt><%= ScanPhoto.human_attribute_name(:image) %></dt>
+          <dd class="whitespace-pre-wrap"><%= scan_photo.image.attached? ? uploaded_image_tag(scan_photo.image, :thumbnail, alt: ScanPhoto.human_attribute_name(:image), class: "size-24 rounded-md object-cover") : t("shared.values.missing") %></dd>
+        </div>
+        <div>
+          <dt><%= ScanPhoto.human_attribute_name(:caption) %></dt>
+          <dd class="whitespace-pre-wrap"><%= scan_photo.caption %></dd>
+        </div>
+      </dl>
+
+      <% if allowed_to?(:read?, scan_photo, with: ScanPhotoPolicy) %>
+        <%= link_to t(".view"), scan_photo_path(scan_photo), class: "btn", data: {variant: "ghost", size: "sm"} %>
+      <% end %>
+    </section>
+  </div>
+</li>

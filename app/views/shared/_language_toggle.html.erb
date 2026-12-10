@@ -1,0 +1,10 @@
+<div class="language-toggle" role="group" aria-label="<%= t("languages.label") %>">
+  <% I18n.available_locales.each do |language| %>
+    <% current = I18n.locale == language %>
+    <%= button_to t("languages.short.#{language}"), language_path,
+      method: :patch, params: {language: language},
+      class: "language-toggle-option", form_class: "contents",
+      lang: language, title: t("languages.name.#{language}", locale: language),
+      aria: {pressed: current, label: t("languages.name.#{language}", locale: language)} %>
+  <% end %>
+</div>

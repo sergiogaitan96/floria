@@ -1,0 +1,161 @@
+{
+  "screens": [
+    {
+      "id": "crops",
+      "name": "Crops (home)",
+      "source": "crops.html",
+      "plan_subjects": [
+        "01a22e7e-4873-7a85-ae90-2f29581dcbae",
+        "01a22e7e-4873-76d0-aebc-880a3bc49a4c",
+        "01a22e7e-4873-74f8-b988-23857e2916a0"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-731c-b93d-c19194fd85b6",
+        "01a22e7e-4873-72a0-b714-e7ed4adc7f92",
+        "01a22e7e-4873-7cea-8403-f72cd24d94f2"
+      ]
+    },
+    {
+      "id": "crops-es",
+      "name": "Crops (home) (Espa\u00f1ol)",
+      "source": "crops-es.html",
+      "plan_subjects": [
+        "01a22e7e-4873-7a85-ae90-2f29581dcbae",
+        "01a22e7e-4873-76d0-aebc-880a3bc49a4c",
+        "01a22e7e-4873-74f8-b988-23857e2916a0",
+        "01a22e7e-4872-7e2b-9a33-0e578f3c0e82"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-731c-b93d-c19194fd85b6",
+        "01a22e7e-4873-72a0-b714-e7ed4adc7f92",
+        "01a22e7e-4873-7cea-8403-f72cd24d94f2",
+        "01a22e7e-4873-7634-b4fe-67aa899563ea"
+      ]
+    },
+    {
+      "id": "crop",
+      "name": "Crop: Potomac White in T1-B1",
+      "source": "crop.html",
+      "plan_subjects": [
+        "01a22e7e-4873-7a85-ae90-2f29581dcbae",
+        "01a22e7e-4873-763c-847f-e064cb0f8339",
+        "01a22e7e-4873-7cb6-9163-793bded330a8",
+        "01a22e7e-4873-7b65-be87-92c506c1257d"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-731c-b93d-c19194fd85b6",
+        "01a22e7e-4873-71d7-8c93-4c1c2e387653",
+        "01a22e7e-4873-75de-8c76-b0b5fdd9a7a5",
+        "01a22e7e-4873-7c67-aa24-e866d3854ed2",
+        "01a22e7e-4873-774e-86b1-ee4db8a6ab31",
+        "01a22e7e-4873-70e1-a557-8c1625101cb5",
+        "01a22e7e-4873-7ac4-8b87-3d67d98c3b8b",
+        "01a22e7e-4873-7dfe-8153-0eabade9a083"
+      ]
+    },
+    {
+      "id": "harvest-new",
+      "name": "Add a harvest (field staff)",
+      "source": "harvest-new.html",
+      "plan_subjects": [
+        "01a22e7e-4873-7cb6-9163-793bded330a8"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-731c-b93d-c19194fd85b6"
+      ]
+    },
+    {
+      "id": "harvest-new-es",
+      "name": "Add a harvest (field staff) (Espa\u00f1ol)",
+      "source": "harvest-new-es.html",
+      "plan_subjects": [
+        "01a22e7e-4873-7cb6-9163-793bded330a8",
+        "01a22e7e-4872-7e2b-9a33-0e578f3c0e82"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-731c-b93d-c19194fd85b6",
+        "01a22e7e-4873-7634-b4fe-67aa899563ea"
+      ]
+    },
+    {
+      "id": "scan",
+      "name": "Scan with its photos",
+      "source": "scan.html",
+      "plan_subjects": [
+        "01a22e7e-4873-7b65-be87-92c506c1257d",
+        "01a22e7e-4873-7474-a090-dc22d275cad9"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-7ac4-8b87-3d67d98c3b8b",
+        "01a22e7e-4873-721c-b561-eb75d1ddefc1",
+        "01a22e7e-4873-75d3-bdf5-df5db8cb2678"
+      ]
+    },
+    {
+      "id": "bed",
+      "name": "Bed T1-B1",
+      "source": "bed.html",
+      "plan_subjects": [
+        "01a22e7e-4873-74f8-b988-23857e2916a0",
+        "01a22e7e-4873-7a85-ae90-2f29581dcbae"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-745d-a319-466a83bf50d4",
+        "01a22e7e-4873-731c-b93d-c19194fd85b6"
+      ]
+    },
+    {
+      "id": "variety",
+      "name": "Variety across beds",
+      "source": "variety.html",
+      "plan_subjects": [
+        "01a22e7e-4873-76d0-aebc-880a3bc49a4c",
+        "01a22e7e-4873-7a85-ae90-2f29581dcbae",
+        "01a22e7e-4873-763c-847f-e064cb0f8339",
+        "01a22e7e-4873-7cb6-9163-793bded330a8"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-716d-87e8-aefbff23ec84",
+        "01a22e7e-4873-731c-b93d-c19194fd85b6",
+        "01a22e7e-4873-72a0-b714-e7ed4adc7f92"
+      ]
+    },
+    {
+      "id": "farm",
+      "name": "Farm layout",
+      "source": "farm.html",
+      "plan_subjects": [
+        "01a22e7e-4872-71e3-adbc-365f9024d1b5",
+        "01a22e7e-4872-75d4-89e3-bae90e488e76",
+        "01a22e7e-4873-74f8-b988-23857e2916a0"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-76d1-a752-c06d6ab4203d",
+        "01a22e7e-4873-789a-90b3-d85a3ecea0a1",
+        "01a22e7e-4873-766b-bc36-0c7d894d3961"
+      ]
+    },
+    {
+      "id": "grower",
+      "name": "Grower and team (admin)",
+      "source": "grower.html",
+      "plan_subjects": [
+        "01a22e7e-4872-791c-a4da-9648c66709c2",
+        "01a22e7e-4872-79aa-b447-f9eb48541a72",
+        "01a22e7e-4872-71e3-adbc-365f9024d1b5",
+        "01a22e7e-4873-76d0-aebc-880a3bc49a4c",
+        "01a22e7e-4872-7e2b-9a33-0e578f3c0e82"
+      ],
+      "sample_keys": [
+        "01a22e7e-4873-7e68-8747-7b0ccdde1cb9",
+        "01a22e7e-4873-732c-8ffe-210d94845069",
+        "01a22e7e-4873-7e95-8608-7958c6a10f1b",
+        "01a22e7e-4873-76d1-a752-c06d6ab4203d"
+      ]
+    }
+  ],
+  "assets": [
+    "basecoat-vega.cdn.min.css",
+    "screens.css"
+  ]
+}

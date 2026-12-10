@@ -1,0 +1,70 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-detail">
+  <article class="card scaffold-card">
+    <header class="record-header">
+      <%= render "shared/ui/page_heading", title: t(".heading") %>
+      <div class="record-toolbar"><div class="content-actions">
+
+        <% if allowed_to?(:update?, @user, with: UserPolicy) %>
+          <%= render "shared/ui/edit", url: edit_account_path, label: t(".edit_action") %>
+        <% end %>
+        <%= render "accounts/credential_actions" %>
+      </div></div>
+    </header>
+    <section>
+      <dl class="record-details">
+
+        <% if allowed_to?(:read?, @user, with: UserPolicy) %>
+          <div>
+            <dt><%= User.human_attribute_name(:name) %></dt>
+            <dd class="whitespace-pre-wrap"><%= @user.name %></dd>
+          </div>
+          <div>
+            <dt><%= User.human_attribute_name(:language) %></dt>
+            <dd class="whitespace-pre-wrap"><%= enum_label(@user, :language) %></dd>
+          </div>
+        <% end %>
+        <div>
+          <dt><%= t(".identifier_label") %></dt>
+          <dd><%= @user.email %></dd>
+        </div>
+      </dl>
+    </section>
+  </article>
+
+  <% if @grower %>
+    <section class="card scaffold-card" aria-labelledby="team-collection">
+      <header>
+        <h2 id="team-collection"><%= t(".team.heading", grower: @grower.name) %></h2>
+        <div class="content-actions">
+          <% if @can_add_staff %>
+            <%= link_to t(".team.add"), new_account_team_member_path, class: "btn" %>
+          <% end %>
+        </div>
+      </header>
+      <section class="record-list-body">
+        <ul class="item-group record-list" aria-label="<%= t(".team.heading", grower: @grower.name) %>">
+          <% @team.each do |membership| %>
+            <li id="<%= dom_id(membership, :team) %>" class="@container">
+              <div class="item record-list-item">
+                <section>
+                  <span class="record-list-title"><%= membership.user.name %></span>
+                  <p class="text-sm text-muted-foreground"><%= enum_label(membership, :role) %> · <%= membership.user.email %></p>
+                </section>
+                <% if allowed_to?(:remove?, membership, with: MembershipPolicy) %>
+                  <aside>
+                    <%= render "shared/ui/destroy", url: account_team_member_path(membership),
+                      label: t(".team.remove"),
+                      title: t(".team.remove_confirmation", name: membership.user.name),
+                      description: t(".team.remove_description"), confirm_label: t(".team.remove"), size: "sm" %>
+                  </aside>
+                <% end %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    </section>
+  <% end %>
+</section>

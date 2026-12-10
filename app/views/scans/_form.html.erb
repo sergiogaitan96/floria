@@ -1,0 +1,26 @@
+<%# locals: (scan:, cancel_to:, parent_record: nil) %>
+<%= form_with model: [parent_record, scan].compact,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: scan.errors,
+    field_ids: {captured_at: form.field_id(:captured_at), source: form.field_id(:source), notes: form.field_id(:notes)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :captured_at do |aria| %>
+    <%= form.label :captured_at, class: "label" %>
+    <%= form.datetime_local_field :captured_at, required: true, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :source do |aria| %>
+    <%= form.label :source, class: "label" %>
+    <%= form.select :source, [[I18n.t("enums.scan.source.phone"), "phone"], [I18n.t("enums.scan.source.tablet"), "tablet"], [I18n.t("enums.scan.source.drone"), "drone"], [I18n.t("enums.scan.source.fixed_camera"), "fixed_camera"]], {include_blank: true}, {required: true, class: "select w-full", aria:} %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :notes do |aria| %>
+    <%= form.label :notes, class: "label" %>
+    <%= form.text_area :notes, rows: 6, class: "textarea w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

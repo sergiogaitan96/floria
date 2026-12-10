@@ -1,0 +1,543 @@
+---
+es:
+  activerecord:
+    models:
+      user: Usuario
+      grower: Productor
+      membership: Miembro del equipo
+      farm: Finca
+      greenhouse: Invernadero
+      bed: Cama
+      variety: Variedad
+      crop: Cultivo
+      forecast: Pronóstico
+      harvest: Cosecha
+      scan: Escaneo
+      scan_photo: Foto del escaneo
+    attributes:
+      user:
+        name: Nombre
+        language: Idioma
+        admin: Administrador de FlorIA
+        memberships: Membresías
+        recorded_harvests: Cosechas registradas
+        captured_scans: Escaneos tomados
+      grower:
+        name: Nombre
+        memberships: Equipo
+        farms: Fincas
+        varieties: Variedades
+      membership:
+        role: Rol
+        grower: Productor
+        grower_id: Productor
+        user: Persona
+        user_id: Persona
+        user_email: Correo de la persona
+      farm:
+        name: Nombre
+        location: Ubicación
+        lat: Latitud
+        lon: Longitud
+        grower: Productor
+        grower_id: Productor
+        greenhouses: Invernaderos
+      greenhouse:
+        identifier: Nombre
+        farm: Finca
+        farm_id: Finca
+        beds: Camas
+      bed:
+        identifier: Cama
+        area_m2: Área (m²)
+        greenhouse: Invernadero
+        greenhouse_id: Invernadero
+        crops: Cultivos
+      variety:
+        name: Nombre
+        flower_type: Flor
+        color: Color
+        notes: Notas
+        grower: Productor
+        grower_id: Productor
+        crops: Siembras
+      crop:
+        planting_date: Fecha de siembra
+        ending_date: Fin de cosecha previsto
+        planted_area_m2: Área sembrada (m²)
+        notes: Notas
+        bed: Cama
+        bed_id: Cama
+        variety: Variedad
+        variety_id: Variedad
+        forecasts: Pronósticos
+        harvests: Cosechas
+        scans: Escaneos
+      forecast:
+        target_week: Semana del
+        stems_p10: Bajo (P10)
+        stems_p50: Tallos esperados (P50)
+        stems_p90: Alto (P90)
+        issued_on: Emitido el
+        model_version: Versión del modelo
+        crop: Cultivo
+        crop_id: Cultivo
+      harvest:
+        harvest_date: Fecha de cosecha
+        grade: Grado
+        stems: Tallos cortados
+        notes: Notas
+        crop: Cultivo
+        crop_id: Cultivo
+        recorded_by: Registrado por
+        recorded_by_id: Registrado por
+      scan:
+        captured_at: Tomado el
+        source: Origen
+        status: Estado
+        stems_ready_to_cut: Tallos listos para cortar
+        stage_counts: Conteo por etapa
+        model_version: Versión del modelo
+        notes: Notas
+        crop: Cultivo
+        crop_id: Cultivo
+        captured_by: Tomado por
+        captured_by_id: Tomado por
+        photos: Fotos
+      scan_photo:
+        image: Foto
+        caption: Descripción
+        scan: Escaneo
+        scan_id: Escaneo
+        created_at: Creado el
+  enums:
+    user:
+      language:
+        en: English
+        es: Español
+    membership:
+      role:
+        owner: Dueño
+        staff: Personal de campo
+    harvest:
+      grade:
+        premium: Primera
+        standard: Estándar
+        seconds: Segunda
+    scan:
+      source:
+        phone: Teléfono
+        tablet: Tableta
+        drone: Dron
+        fixed_camera: Cámara fija
+      status:
+        uploaded: En espera de análisis
+        processing: Analizando
+        processed: Analizado
+        failed: Falló el análisis
+  helpers:
+    submit:
+      grower:
+        create: Crear productor
+        update: Guardar productor
+      membership:
+        create: Agregar miembro del equipo
+        update: Guardar miembro del equipo
+      farm:
+        create: Crear finca
+        update: Guardar finca
+      greenhouse:
+        create: Crear invernadero
+        update: Guardar invernadero
+      bed:
+        create: Crear cama
+        update: Guardar cama
+      variety:
+        create: Crear variedad
+        update: Guardar variedad
+      crop:
+        create: Crear cultivo
+        update: Guardar cultivo
+      forecast:
+        create: Crear pronóstico
+        update: Guardar pronóstico
+      harvest:
+        create: Crear cosecha
+        update: Guardar cosecha
+      scan:
+        create: Crear escaneo
+        update: Guardar escaneo
+      scan_photo:
+        create: Agregar foto
+  shared:
+    values:
+      missing: Sin definir
+    pagination:
+      label: Paginación
+      empty:
+        heading: Esa página está vacía
+        body: Vuelve a la primera página para seguir viendo esta lista.
+        action: Volver a la primera página
+  growers:
+    index:
+      title: Productores
+      heading: Productores
+      empty: Aún no hay productores
+      new_action: Agregar productor
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+        add: Agregar %{entity}
+    grower:
+      back: Todos los productores
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar este productor?"
+      delete_description: Eliminar este productor también elimina su equipo. Esta acción no se puede deshacer.
+    new:
+      title: Nuevo productor
+      heading: Nuevo productor
+    edit:
+      title: Editar productor
+      heading: Editar productor
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    create:
+      success: Productor creado.
+    update:
+      success: Productor actualizado.
+    destroy:
+      success: Productor «%{descriptor}» eliminado.
+    farms:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay fincas
+        add: Agregar %{entity}
+      new:
+        title: Nueva finca
+        heading: Nueva finca
+      create:
+        success: Finca creada.
+    varieties:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay variedades
+        add: Agregar %{entity}
+      new:
+        title: Nueva variedad
+        heading: Nueva variedad
+      create:
+        success: Variedad creada.
+    memberships:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay nada en %{collection}
+        add: Agregar %{entity}
+      new:
+        title: Nuevo miembro del equipo
+        heading: Nuevo miembro del equipo
+      create:
+        success: Miembro del equipo agregado.
+  memberships:
+    show:
+      title: "%{descriptor}"
+    membership:
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Quitar a este miembro del equipo?"
+    edit:
+      title: Editar miembro del equipo
+      heading: Editar miembro del equipo
+    edit_form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    new_grower_form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Miembro del equipo actualizado.
+    destroy:
+      success: Miembro del equipo eliminado.
+  farms:
+    index:
+      title: Fincas
+      heading: Fincas
+      empty: Aún no hay fincas
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+        add: Agregar %{entity}
+    farm:
+      back: Todas las fincas
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar esta finca?"
+    edit:
+      title: Editar finca
+      heading: Editar finca
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Finca actualizada.
+    destroy:
+      success: Finca «%{descriptor}» eliminada.
+    greenhouses:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay invernaderos
+        add: Agregar %{entity}
+      new:
+        title: Nuevo invernadero
+        heading: Nuevo invernadero
+      create:
+        success: Invernadero creado.
+  greenhouses:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+        add: Agregar %{entity}
+    greenhouse:
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar este invernadero?"
+    edit:
+      title: Editar invernadero
+      heading: Editar invernadero
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Invernadero actualizado.
+    destroy:
+      success: Invernadero «%{descriptor}» eliminado.
+    beds:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay camas
+        add: Agregar %{entity}
+      new:
+        title: Nueva cama
+        heading: Nueva cama
+      create:
+        success: Cama creada.
+  beds:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+        add: Agregar %{entity}
+    bed:
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar esta cama?"
+    edit:
+      title: Editar cama
+      heading: Editar cama
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Cama actualizada.
+    destroy:
+      success: Cama «%{descriptor}» eliminada.
+    crops:
+      crop:
+        view: Ver
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay cultivos
+        add: Agregar %{entity}
+      new:
+        title: Nuevo cultivo
+        heading: Nuevo cultivo
+      create:
+        success: Cultivo creado.
+  varieties:
+    index:
+      title: Variedades
+      heading: Variedades
+      empty: Aún no hay variedades
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+    variety:
+      back: Todas las variedades
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar esta variedad?"
+    edit:
+      title: Editar variedad
+      heading: Editar variedad
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Variedad actualizada.
+    destroy:
+      success: Variedad «%{descriptor}» eliminada.
+    crops:
+      crop:
+        view: Ver
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay nada en %{collection}
+  crops:
+    index:
+      title: Cultivos
+      heading: Cultivos
+      empty: Aún no hay cultivos
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+        add: Agregar %{entity}
+    crop:
+      back: Todos los cultivos
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar este cultivo?"
+      delete_description: Eliminar este cultivo también elimina sus pronósticos y escaneos. Esta acción no se puede deshacer.
+    edit:
+      title: Editar cultivo
+      heading: Editar cultivo
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Cultivo actualizado.
+    destroy:
+      success: Cultivo eliminado.
+    list_item:
+      view: Ver
+    forecasts:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay pronósticos
+        add: Agregar %{entity}
+      new:
+        title: Nuevo pronóstico
+        heading: Nuevo pronóstico
+      create:
+        success: Pronóstico creado.
+    harvests:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay cosechas
+        add: Agregar %{entity}
+      new:
+        title: Nueva cosecha
+        heading: Nueva cosecha
+      create:
+        success: Cosecha registrada.
+    scans:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay escaneos
+        add: Agregar %{entity}
+      new:
+        title: Nuevo escaneo
+        heading: Nuevo escaneo
+      create:
+        success: Escaneo creado.
+  forecasts:
+    show:
+      title: "%{descriptor}"
+    forecast:
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar este pronóstico?"
+    edit:
+      title: Editar pronóstico
+      heading: Editar pronóstico
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Pronóstico actualizado.
+    destroy:
+      success: Pronóstico eliminado.
+  harvests:
+    show:
+      title: "%{descriptor}"
+    harvest:
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar esta cosecha?"
+    edit:
+      title: Editar cosecha
+      heading: Editar cosecha
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Cosecha actualizada.
+    destroy:
+      success: Cosecha eliminada.
+  scans:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: Aún no hay %{collection}.
+        view_more: Ver más…
+        add: Agregar %{entity}
+    scan:
+      edit_action: Editar
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar este escaneo?"
+      delete_description: Eliminar este escaneo también elimina sus fotos. Esta acción no se puede deshacer.
+    edit:
+      title: Editar escaneo
+      heading: Editar escaneo
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    update:
+      success: Escaneo actualizado.
+    destroy:
+      success: Escaneo eliminado.
+    photos:
+      index:
+        title: "%{collection} de %{parent}"
+        back: Volver a %{parent}
+        empty: Aún no hay nada en %{collection}
+        add: Agregar %{entity}
+      new:
+        title: Nueva foto del escaneo
+        heading: Nueva foto del escaneo
+      create:
+        success: Foto agregada.
+  scan_photos:
+    show:
+      title: "%{descriptor}"
+    scan_photo:
+      delete_action: Eliminar
+      delete_confirmation: "¿Eliminar esta foto?"
+    form:
+      errors: Corrige los campos marcados
+      cancel: Cancelar
+    destroy:
+      success: Foto eliminada.
+    list_item:
+      view: Ver

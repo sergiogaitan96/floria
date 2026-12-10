@@ -1,0 +1,45 @@
+<%# locals: (weeks:, scale:, heading_id:, latest_scan: nil) %>
+<section class="card scaffold-card" aria-labelledby="<%= heading_id %>">
+  <header>
+    <h2 id="<%= heading_id %>"><%= t("yields.forecast_vs_actual.heading") %></h2>
+  </header>
+  <section class="yield-chart-body">
+    <p class="text-sm text-muted-foreground"><%= t("yields.forecast_vs_actual.legend") %></p>
+    <% if weeks.any? %>
+      <ul class="yield-weeks" aria-label="<%= t("yields.forecast_vs_actual.heading") %>">
+        <% weeks.each do |week| %>
+          <li class="yield-week" id="<%= "week-#{week.starts_on.iso8601}" %>">
+            <span class="yield-week-label"><%= t("yields.week_of", date: l(week.starts_on, format: :short)) %></span>
+            <span class="yield-week-track" aria-hidden="true">
+              <% if week.cut.positive? %>
+                <span class="yield-bar-actual" style="<%= "width: #{(week.cut * 100.0 / scale).round(1)}%" %>"></span>
+              <% end %>
+              <% if week.forecast? %>
+                <span class="yield-bar-band" style="<%= "left: #{(week.p10 * 100.0 / scale).round(1)}%; width: #{((week.p90 - week.p10) * 100.0 / scale).round(1)}%" %>"></span>
+                <span class="yield-bar-mid" style="<%= "left: #{(week.p50 * 100.0 / scale).round(1)}%" %>"></span>
+              <% end %>
+            </span>
+            <span class="yield-week-numbers">
+              <% if week.forecast? %>
+                <%= t("yields.forecast_vs_actual.expected", p50: number_with_delimiter(week.p50), p10: number_with_delimiter(week.p10), p90: number_with_delimiter(week.p90)) %>
+              <% else %>
+                <%= t("yields.forecast_vs_actual.no_forecast") %>
+              <% end %>
+              ·
+              <%= week.cut.positive? ? t("yields.forecast_vs_actual.cut", count: week.cut, stems: number_with_delimiter(week.cut)) : t("yields.forecast_vs_actual.not_cut") %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-muted-foreground"><%= t("yields.forecast_vs_actual.empty") %></p>
+    <% end %>
+    <% if latest_scan %>
+      <p class="yield-callout">
+        <%= t("yields.forecast_vs_actual.latest_scan_html",
+          date: l(latest_scan.captured_at.to_date, format: :short),
+          stems: number_with_delimiter(latest_scan.stems_ready_to_cut)) %>
+      </p>
+    <% end %>
+  </section>
+</section>

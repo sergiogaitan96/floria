@@ -1,0 +1,12 @@
+<%# locals: (stats:, label:) %>
+<section class="yield-stats" aria-label="<%= label %>">
+  <% stats.each do |stat| %>
+    <div class="card yield-stat">
+      <p class="yield-stat-label"><%= stat[:label] %></p>
+      <p class="yield-stat-value"><%= stat[:value] %></p>
+      <% if stat[:hint] %>
+        <p class="yield-stat-hint"><%= stat[:hint] %></p>
+      <% end %>
+    </div>
+  <% end %>
+</section>

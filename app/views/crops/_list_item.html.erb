@@ -1,0 +1,53 @@
+<%# locals: (crop:, dom_prefix: :list) %>
+<li id="<%= dom_id(crop, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= Crop.human_attribute_name(:variety) %></dt>
+          <dd class="whitespace-normal"><% variety = crop.variety %>
+        <% if variety %>
+
+          <% if allowed_to?(:read?, variety, with: VarietyPolicy) %>
+
+            <% if allowed_to?(:read?, crop, with: CropPolicy) %>
+              <%= link_to variety.name, crop_path(crop), class: "record-link" %>
+            <% else %>
+              <%= variety.name %>
+            <% end %>
+          <% else %>
+
+            <% if allowed_to?(:read?, crop, with: CropPolicy) %>
+              <%= link_to t(".view"), crop_path(crop), class: "btn", data: {variant: "ghost", size: "sm"} %>
+            <% end %>
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Crop.human_attribute_name(:bed) %></dt>
+          <dd class="whitespace-normal"><% bed = crop.bed %>
+        <% if bed %>
+
+          <% if allowed_to?(:read?, bed, with: BedPolicy) %>
+
+            <% if allowed_to?(:read?, bed, with: BedPolicy) %>
+              <%= link_to bed.identifier, bed_path(bed) %>
+            <% else %>
+              <%= bed.identifier %>
+            <% end %>
+
+          <% end %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Crop.human_attribute_name(:planting_date) %></dt>
+          <dd class="whitespace-pre-wrap"><%= l(crop.planting_date, format: :long) %></dd>
+        </div>
+        <div>
+          <dt><%= Crop.human_attribute_name(:ending_date) %></dt>
+          <dd class="whitespace-pre-wrap"><%= (crop.ending_date).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

@@ -1,0 +1,30 @@
+{
+  "format": "firstdraft.foundation-gaps/2",
+  "source": {
+    "sha256": "2f7a35cbaa0bf6dd13fea62695be7f293205886e0d19aecb7c3e96e4c1d1a08d"
+  },
+  "project": {
+    "id": "01a22e7c-a89f-7577-abde-d797ccedbb50",
+    "graph_version": 6
+  },
+  "analysis": {
+    "release": "foundation-plan-rails/application-2026-11-25-application-mail"
+  },
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-01-preview-json-utf8",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "gaps": [
+    {
+      "classification": "target_support_gap",
+      "code": "foundation_plan.gap.field_kind.partially_generated",
+      "kind": "field",
+      "status": "partially_generated",
+      "pointer": "/application/entities/10/fields/4",
+      "readable_path": "scan.stage_counts",
+      "reason": "The Field is stored as jsonb, but no document structure is validated.",
+      "consequence": "Any well-formed JSON document is accepted; key structure and schema validation remain work after compilation."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Harvest · FlorIA</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="crops.html"><span class="brand-mark" aria-hidden="true">✿</span><span data-plan-pointer="/application/name">FlorIA</span></a>
+  <nav class="app-nav" aria-label="Main"><a href="crops.html" aria-current="page">Crops</a><a href="grower.html">Growers</a><a href="farm.html">Farms</a><a href="variety.html">Varieties</a></nav>
+  <span class="lang-toggle" aria-label="Language"><a href="harvest-new.html" aria-current="true">EN</a><a href="harvest-new-es.html">ES</a></span>
+  <span class="who">Leo Park</span>
+</header>
+<main class="page">
+<a class="back" href="crop.html">← Potomac White in T1-B1</a>
+<div class="page-head"><div><h1>Add Harvest</h1><p class="lede">Record the stems cut from this crop, one line per grade.</p></div></div>
+<form class="form card section narrow" action="crop.html" data-sketch-key="harvest-form">
+  <div class="field"><label class="label" for="harvest_date">Harvest date</label>
+    <input class="input" id="harvest_date" type="date" value="2026-11-30"></div>
+  <div class="field"><label class="label" for="grade">Grade</label>
+    <select class="select" id="grade"><option>Premium</option><option selected>Standard</option><option>Seconds</option></select></div>
+  <div class="field"><label class="label" for="stems">Stems cut</label>
+    <input class="input" id="stems" type="number" min="0" step="1" value="240"></div>
+  <div class="field"><label class="label" for="notes">Notes</label>
+    <textarea class="textarea" id="notes" rows="3">Some stems short after the cold night.</textarea></div>
+  <p class="muted">Recorded by Leo Park. The app fills this in.</p>
+  <div class="form-actions"><button class="btn" type="submit">Create Harvest</button><a class="btn-ghost" href="crop.html">Cancel</a></div>
+</form>
+</main>
+</body>
+</html>

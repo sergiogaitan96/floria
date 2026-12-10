@@ -1,0 +1,108 @@
+<% descriptor = @grower.name %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "grower", grower: @grower %>
+  <section class="card scaffold-card" aria-labelledby="farms-collection">
+    <header>
+      <h2 id="farms-collection"><%= Grower.human_attribute_name(:farms) %></h2>
+      <div class="content-actions">
+        <% if @can_create_farms %>
+          <%= link_to t(".collections.add", entity: Farm.model_name.human), new_grower_farm_path(@grower), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @farms.any? %>
+        <ul class="item-group record-list" aria-label="<%= Grower.human_attribute_name(:farms) %>">
+          <%= render partial: "growers/farms/farm", collection: @farms,
+            locals: {heading_tag: :h3, dom_prefix: dom_id(@grower, :farms)} %>
+          <% if @farms_pagy.next %>
+            <li>
+              <%= link_to grower_farms_path(@grower), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Grower.human_attribute_name(:farms)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="varieties-collection">
+    <header>
+      <h2 id="varieties-collection"><%= Grower.human_attribute_name(:varieties) %></h2>
+      <div class="content-actions">
+        <% if @can_create_varieties %>
+          <%= link_to t(".collections.add", entity: Variety.model_name.human), new_grower_variety_path(@grower), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @varieties.any? %>
+        <ul class="item-group record-list" aria-label="<%= Grower.human_attribute_name(:varieties) %>">
+          <%= render partial: "varieties/list_item", collection: @varieties, as: :variety,
+            locals: {dom_prefix: dom_id(@grower, :varieties)} %>
+          <% if @varieties_pagy.next %>
+            <li>
+              <%= link_to grower_varieties_path(@grower), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Grower.human_attribute_name(:varieties)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="memberships-collection">
+    <header>
+      <h2 id="memberships-collection"><%= Grower.human_attribute_name(:memberships) %></h2>
+      <div class="content-actions">
+        <% if @can_create_memberships %>
+          <%= link_to t(".collections.add", entity: Membership.model_name.human), new_grower_membership_path(@grower), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @memberships.any? %>
+        <ul class="item-group record-list" aria-label="<%= Grower.human_attribute_name(:memberships) %>">
+          <%= render partial: "memberships/list_item", collection: @memberships, as: :membership,
+            locals: {dom_prefix: dom_id(@grower, :memberships)} %>
+          <% if @memberships_pagy.next %>
+            <li>
+              <%= link_to grower_memberships_path(@grower), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Grower.human_attribute_name(:memberships)) %></p>
+      <% end %>
+    </section>
+  </section>
+</section>

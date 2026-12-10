@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agregar cosecha · FlorIA</title>
+<link rel="stylesheet" href="basecoat-vega.cdn.min.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="crops-es.html"><span class="brand-mark" aria-hidden="true">✿</span><span data-plan-pointer="/application/name">FlorIA</span></a>
+  <nav class="app-nav" aria-label="Main"><a href="crops-es.html" aria-current="page">Cultivos</a><a href="grower.html">Productores</a><a href="farm.html">Fincas</a><a href="variety.html">Variedades</a></nav>
+  <span class="lang-toggle" aria-label="Language"><a href="harvest-new.html">EN</a><a href="harvest-new-es.html" aria-current="true">ES</a></span>
+  <span class="who">Leo Park</span>
+</header>
+<main class="page">
+<a class="back" href="crop.html">← Potomac White en T1-B1</a>
+<div class="page-head"><div><h1>Agregar cosecha</h1><p class="lede">Registra los tallos cortados de este cultivo, una línea por grado.</p></div></div>
+<form class="form card section narrow" action="crop.html" data-sketch-key="harvest-form">
+  <div class="field"><label class="label" for="harvest_date">Fecha de cosecha</label>
+    <input class="input" id="harvest_date" type="date" value="2026-11-30"></div>
+  <div class="field"><label class="label" for="grade">Grado</label>
+    <select class="select" id="grade"><option>Primera</option><option selected>Estándar</option><option>Segunda</option></select></div>
+  <div class="field"><label class="label" for="stems">Tallos cortados</label>
+    <input class="input" id="stems" type="number" min="0" step="1" value="240"></div>
+  <div class="field"><label class="label" for="notes">Notas</label>
+    <textarea class="textarea" id="notes" rows="3">Algunos tallos cortos después de la noche fría.</textarea></div>
+  <p class="muted">Registrado por Leo Park. La app lo completa.</p>
+  <div class="form-actions"><button class="btn" type="submit">Crear cosecha</button><a class="btn-ghost" href="crop.html">Cancelar</a></div>
+</form>
+</main>
+</body>
+</html>

@@ -1,0 +1,4192 @@
+{
+  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "application": {
+    "key": "floria",
+    "name": "FlorIA",
+    "description": "Flower growers forecast stems for each crop by week, record what they actually cut and grade, and upload photo scans that a computer vision model will later turn into stage counts, so they can follow each bed and each variety across beds.",
+    "home_index": "crop",
+    "topics": [
+      {
+        "name": "Growers and their teams",
+        "entities": [
+          "user",
+          "grower",
+          "membership"
+        ]
+      },
+      {
+        "name": "Farm layout",
+        "entities": [
+          "farm",
+          "greenhouse",
+          "bed"
+        ]
+      },
+      {
+        "name": "Varieties and crops",
+        "entities": [
+          "variety",
+          "crop"
+        ]
+      },
+      {
+        "name": "Forecasts, harvests, and scans",
+        "entities": [
+          "forecast",
+          "harvest",
+          "scan",
+          "scan_photo"
+        ]
+      }
+    ],
+    "external_requirements": [
+      {
+        "provider": "Computer vision model",
+        "purpose": "Count stems by bloom stage from scan photos",
+        "needed": "later",
+        "destination": "application_environment"
+      }
+    ],
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a22e7e-4872-7e2b-9a33-0e578f3c0e82",
+        "key": "user",
+        "name": "User",
+        "icon": "person",
+        "primary_descriptor": {
+          "field": "user.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4872-76c8-a567-2a2f9beac1e7",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-73c2-8271-6b354f9434bc",
+            "key": "language",
+            "name": "Language",
+            "type": "enum",
+            "required": true,
+            "notes": "The language the app's pages, labels, and messages appear in for this person.",
+            "default": {
+              "kind": "literal",
+              "value": "en"
+            },
+            "settings": {
+              "values": [
+                {
+                  "subject_uuid": "01a22e7e-4873-7d8d-87e8-0a1f069c1c4f",
+                  "key": "en",
+                  "name": "English"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-7fda-94c2-b07cfcff9afc",
+                  "key": "es",
+                  "name": "Español"
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-781c-97fd-a410e111697b",
+            "key": "admin",
+            "name": "FlorIA admin",
+            "type": "boolean",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": false
+            },
+            "notes": "FlorIA staff who create growers and add people to them. Set by command or seed, never on a form."
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4872-7535-bab8-588b1549502a",
+            "key": "memberships",
+            "name": "Memberships",
+            "kind": "direct",
+            "reference": "membership.user",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-777d-9042-a25aeee217be",
+            "key": "recorded_harvests",
+            "name": "Recorded harvests",
+            "kind": "direct",
+            "reference": "harvest.recorded_by",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-7a06-a2a1-c4566acd3bec",
+            "key": "captured_scans",
+            "name": "Captured scans",
+            "kind": "direct",
+            "reference": "scan.captured_by",
+            "side": "referenced"
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "name": "Email"
+            }
+          ],
+          "sign_in_methods": [
+            {
+              "kind": "password"
+            }
+          ],
+          "recovery": {
+            "kind": "password_reset"
+          },
+          "lockout": {}
+        },
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4872-7cbf-8b8f-fde6cf54805b",
+            "key": "signed_in",
+            "operation": "use_app",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7276-a733-4e8db0f4b483",
+            "key": "self",
+            "operation": "read",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7366-9e6a-021f217f7e11",
+            "key": "edit_self",
+            "operation": "update",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-7ed0-bef0-251c2e781092",
+            "key": "admins_only",
+            "operation": "administer",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "field": "user.admin"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "literal",
+                "value": true
+              }
+            }
+          }
+        ],
+        "scaffold": {
+          "profile": {
+            "authorization": {
+              "policy": "user.self"
+            },
+            "projection": [
+              {
+                "field": "user.name"
+              },
+              {
+                "field": "user.language"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "user.edit_self"
+            },
+            "inputs": [
+              {
+                "field": "user.name"
+              },
+              {
+                "field": "user.language"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4872-791c-a4da-9648c66709c2",
+        "key": "grower",
+        "name": "Grower",
+        "icon": "people",
+        "primary_descriptor": {
+          "field": "grower.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4872-7b4b-a918-3a01ead2167d",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4872-7e5f-9589-d90b49f3faeb",
+            "key": "memberships",
+            "name": "Team",
+            "kind": "direct",
+            "reference": "membership.grower",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-77c4-b2fe-cb2200fa24eb",
+            "key": "farms",
+            "name": "Farms",
+            "kind": "direct",
+            "reference": "farm.grower",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-7ced-8b43-4d64c8006ddf",
+            "key": "varieties",
+            "name": "Varieties",
+            "kind": "direct",
+            "reference": "variety.grower",
+            "side": "referenced"
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4872-7d88-9929-ee56f35d84e3",
+            "key": "member_or_admin",
+            "operation": "read",
+            "allow_when": {
+              "kind": "or",
+              "expressions": [
+                {
+                  "kind": "exists",
+                  "association": "grower.memberships",
+                  "where": {
+                    "kind": "comparison",
+                    "left": {
+                      "target": {
+                        "association": "membership.user"
+                      }
+                    },
+                    "operator": "equals",
+                    "right": {
+                      "kind": "environment",
+                      "name": "current_account"
+                    }
+                  }
+                },
+                {
+                  "kind": "matches_policy",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  },
+                  "policy": "user.admins_only"
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-737f-814e-66919f17979c",
+            "key": "owner_or_admin",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "or",
+              "expressions": [
+                {
+                  "kind": "exists",
+                  "association": "grower.memberships",
+                  "where": {
+                    "kind": "and",
+                    "expressions": [
+                      {
+                        "kind": "comparison",
+                        "left": {
+                          "target": {
+                            "association": "membership.user"
+                          }
+                        },
+                        "operator": "equals",
+                        "right": {
+                          "kind": "environment",
+                          "name": "current_account"
+                        }
+                      },
+                      {
+                        "kind": "comparison",
+                        "left": {
+                          "target": {
+                            "field": "membership.role"
+                          }
+                        },
+                        "operator": "equals",
+                        "right": {
+                          "kind": "literal",
+                          "value": "owner"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "matches_policy",
+                  "record": {
+                    "kind": "environment",
+                    "name": "current_account"
+                  },
+                  "policy": "user.admins_only"
+                }
+              ]
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "grower.member_or_admin"
+            },
+            "projection": [
+              {
+                "field": "grower.name"
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "grower.member_or_admin"
+            },
+            "projection": [
+              {
+                "field": "grower.name"
+              },
+              {
+                "association": "grower.farms",
+                "authorization": {
+                  "policy": "farm.read_with_grower"
+                },
+                "create_form": {}
+              },
+              {
+                "association": "grower.varieties",
+                "authorization": {
+                  "policy": "variety.read_with_grower"
+                },
+                "projection": [
+                  {
+                    "field": "variety.name"
+                  },
+                  {
+                    "field": "variety.flower_type"
+                  },
+                  {
+                    "field": "variety.color"
+                  }
+                ],
+                "create_form": {}
+              },
+              {
+                "association": "grower.memberships",
+                "authorization": {
+                  "policy": "membership.read_with_grower"
+                },
+                "projection": [
+                  {
+                    "association": "membership.user",
+                    "authorization": "public"
+                  },
+                  {
+                    "field": "membership.role"
+                  }
+                ],
+                "create_form": {}
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "user.admins_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "inputs": [
+              {
+                "field": "grower.name"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "grower.owner_or_admin"
+            },
+            "inputs": [
+              {
+                "field": "grower.name"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "user.admins_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4872-79aa-b447-f9eb48541a72",
+        "key": "membership",
+        "name": "Team member",
+        "primary_descriptor": {
+          "association": "membership.user"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4872-7c68-aa8a-4fa5e0a5753d",
+            "key": "role",
+            "name": "Role",
+            "type": "enum",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": "staff"
+            },
+            "settings": {
+              "values": [
+                {
+                  "subject_uuid": "01a22e7e-4872-767d-b1bd-41a90a91928c",
+                  "key": "owner",
+                  "name": "Owner"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4872-77bb-b56a-5886588f38e5",
+                  "key": "staff",
+                  "name": "Field staff"
+                }
+              ]
+            }
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4872-715a-9157-e0187b330313",
+            "key": "grower",
+            "name": "Grower",
+            "targets": [
+              "grower"
+            ],
+            "required": true,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-7df7-9360-56939fb78308",
+            "key": "user",
+            "name": "Person",
+            "targets": [
+              "user"
+            ],
+            "required": true,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22e7e-4872-7724-b78c-8839aadad318",
+            "key": "one_per_person",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "reference": "membership.grower"
+              },
+              {
+                "reference": "membership.user"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "reference": "membership.user"
+            }
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4872-7a86-bfef-235bb5e9efbd",
+            "key": "read_with_grower",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "membership.grower",
+              "policy": "grower.member_or_admin"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "membership.read_with_grower"
+            },
+            "projection": [
+              {
+                "association": "membership.user",
+                "authorization": "public"
+              },
+              {
+                "field": "membership.role"
+              },
+              {
+                "association": "membership.grower",
+                "authorization": {
+                  "policy": "grower.member_or_admin"
+                }
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "user.admins_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "inputs": [
+              {
+                "association": "membership.user"
+              },
+              {
+                "field": "membership.role"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "user.admins_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "inputs": [
+              {
+                "field": "membership.role"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "user.admins_only",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4872-71e3-adbc-365f9024d1b5",
+        "key": "farm",
+        "name": "Farm",
+        "icon": "map_pin",
+        "primary_descriptor": {
+          "field": "farm.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4872-74d4-88d1-4a2c76a2ca18",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-7a15-adf0-4b3ddf529056",
+            "key": "location",
+            "name": "Location",
+            "type": "short_text",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-79df-bf89-4227f042cf36",
+            "key": "lat",
+            "name": "Latitude",
+            "type": "decimal",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-724c-9bbc-a5c142d6fff9",
+            "key": "lon",
+            "name": "Longitude",
+            "type": "decimal",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4872-7ca8-a524-ec62b260ff6d",
+            "key": "grower",
+            "name": "Grower",
+            "targets": [
+              "grower"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict",
+            "immutable": true
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4872-7af9-a069-60024ce357ff",
+            "key": "greenhouses",
+            "name": "Greenhouses",
+            "kind": "direct",
+            "reference": "greenhouse.farm",
+            "side": "referenced"
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4872-75dc-8648-1c7f1ede386b",
+            "key": "read_with_grower",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "farm.grower",
+              "policy": "grower.member_or_admin"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4872-77b8-9658-9bf149c31f95",
+            "key": "managed_with_grower",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "farm.grower",
+              "policy": "grower.owner_or_admin"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "farm.read_with_grower"
+            },
+            "projection": [
+              {
+                "field": "farm.name"
+              },
+              {
+                "field": "farm.location"
+              },
+              {
+                "association": "farm.grower",
+                "authorization": {
+                  "policy": "grower.member_or_admin"
+                }
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "farm.read_with_grower"
+            },
+            "projection": [
+              {
+                "field": "farm.name"
+              },
+              {
+                "field": "farm.location"
+              },
+              {
+                "field": "farm.lat"
+              },
+              {
+                "field": "farm.lon"
+              },
+              {
+                "association": "farm.grower",
+                "authorization": {
+                  "policy": "grower.member_or_admin"
+                }
+              },
+              {
+                "association": "farm.greenhouses",
+                "authorization": {
+                  "policy": "greenhouse.read_with_farm"
+                },
+                "create_form": {}
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "farm.managed_with_grower"
+            },
+            "inputs": [
+              {
+                "field": "farm.name"
+              },
+              {
+                "field": "farm.location"
+              },
+              {
+                "field": "farm.lat"
+              },
+              {
+                "field": "farm.lon"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "farm.managed_with_grower"
+            },
+            "inputs": [
+              {
+                "field": "farm.name"
+              },
+              {
+                "field": "farm.location"
+              },
+              {
+                "field": "farm.lat"
+              },
+              {
+                "field": "farm.lon"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "farm.managed_with_grower"
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4872-75d4-89e3-bae90e488e76",
+        "key": "greenhouse",
+        "name": "Greenhouse",
+        "primary_descriptor": {
+          "field": "greenhouse.identifier"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4872-7a77-b231-47c2ed7a5902",
+            "key": "identifier",
+            "name": "Name",
+            "type": "short_text",
+            "required": true,
+            "notes": "A greenhouse, high tunnel, or outdoor field block."
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-7e11-8708-032b4dca0aab",
+            "key": "farm",
+            "name": "Farm",
+            "targets": [
+              "farm"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict",
+            "immutable": true
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4873-7f03-98ef-8e6964d45f37",
+            "key": "beds",
+            "name": "Beds",
+            "kind": "direct",
+            "reference": "bed.greenhouse",
+            "side": "referenced"
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22e7e-4873-70be-93e2-ca8605f26b92",
+            "key": "unique_name_per_farm",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "reference": "greenhouse.farm"
+              },
+              {
+                "field": "greenhouse.identifier"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "field": "greenhouse.identifier"
+            }
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-77e4-ad0a-5cb90296207d",
+            "key": "read_with_farm",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "greenhouse.farm",
+              "policy": "farm.read_with_grower"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7836-98f4-1f8b1638040f",
+            "key": "managed_with_farm",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "greenhouse.farm",
+              "policy": "farm.managed_with_grower"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "greenhouse.read_with_farm"
+            },
+            "projection": [
+              {
+                "field": "greenhouse.identifier"
+              },
+              {
+                "association": "greenhouse.farm",
+                "authorization": {
+                  "policy": "farm.read_with_grower"
+                }
+              },
+              {
+                "association": "greenhouse.beds",
+                "authorization": {
+                  "policy": "bed.read_with_greenhouse"
+                },
+                "create_form": {}
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "greenhouse.managed_with_farm"
+            },
+            "inputs": [
+              {
+                "field": "greenhouse.identifier"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "greenhouse.managed_with_farm"
+            },
+            "inputs": [
+              {
+                "field": "greenhouse.identifier"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "greenhouse.managed_with_farm"
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-74f8-b988-23857e2916a0",
+        "key": "bed",
+        "name": "Bed",
+        "icon": "grid",
+        "primary_descriptor": {
+          "field": "bed.identifier"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7272-bfb1-6f109fa43f23",
+            "key": "identifier",
+            "name": "Bed",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7062-8954-384e028355a3",
+            "key": "area_m2",
+            "name": "Area (m²)",
+            "type": "decimal",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-7c96-b029-844ceb316700",
+            "key": "greenhouse",
+            "name": "Greenhouse",
+            "targets": [
+              "greenhouse"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict",
+            "immutable": true
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4873-7fef-b420-2dc1e78be7a7",
+            "key": "crops",
+            "name": "Crops",
+            "kind": "direct",
+            "reference": "crop.bed",
+            "side": "referenced"
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22e7e-4873-71e8-9f84-dc6d3a95de62",
+            "key": "unique_per_greenhouse",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "reference": "bed.greenhouse"
+              },
+              {
+                "field": "bed.identifier"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "field": "bed.identifier"
+            }
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7ffd-95b8-decdfbf8cede",
+            "key": "read_with_greenhouse",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "bed.greenhouse",
+              "policy": "greenhouse.read_with_farm"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7de9-ac84-e5a598cb06f8",
+            "key": "managed_with_greenhouse",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "bed.greenhouse",
+              "policy": "greenhouse.managed_with_farm"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "bed.read_with_greenhouse"
+            },
+            "projection": [
+              {
+                "field": "bed.identifier"
+              },
+              {
+                "field": "bed.area_m2"
+              },
+              {
+                "association": "bed.greenhouse",
+                "authorization": {
+                  "policy": "greenhouse.read_with_farm"
+                }
+              },
+              {
+                "association": "bed.crops",
+                "authorization": {
+                  "policy": "crop.read_with_bed"
+                },
+                "ordering": "crop.newest_planting_first",
+                "projection": [
+                  {
+                    "association": "crop.variety",
+                    "authorization": {
+                      "policy": "variety.read_with_grower"
+                    }
+                  },
+                  {
+                    "field": "crop.planting_date"
+                  },
+                  {
+                    "field": "crop.ending_date"
+                  }
+                ],
+                "create_form": {}
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "bed.managed_with_greenhouse"
+            },
+            "inputs": [
+              {
+                "field": "bed.identifier"
+              },
+              {
+                "field": "bed.area_m2"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "bed.managed_with_greenhouse"
+            },
+            "inputs": [
+              {
+                "field": "bed.identifier"
+              },
+              {
+                "field": "bed.area_m2"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "bed.managed_with_greenhouse"
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-76d0-aebc-880a3bc49a4c",
+        "key": "variety",
+        "name": "Variety",
+        "icon": "tag",
+        "primary_descriptor": {
+          "field": "variety.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7e44-974e-0d000c005140",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-776d-b74f-5e1428197a1f",
+            "key": "flower_type",
+            "name": "Flower",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7469-b2a3-7d669acc9208",
+            "key": "color",
+            "name": "Color",
+            "type": "short_text",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7633-8166-09094706b96e",
+            "key": "notes",
+            "name": "Notes",
+            "type": "long_text",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-791e-a595-3cb30ba85469",
+            "key": "grower",
+            "name": "Grower",
+            "targets": [
+              "grower"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict",
+            "immutable": true
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4873-7828-a53d-ae2186b41a68",
+            "key": "crops",
+            "name": "Plantings",
+            "kind": "direct",
+            "reference": "crop.variety",
+            "side": "referenced"
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a22e7e-4873-771e-94fb-8322fe7387d3",
+            "key": "unique_name_per_grower",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "reference": "variety.grower"
+              },
+              {
+                "field": "variety.name"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "field": "variety.name"
+            }
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22e7e-4873-7106-886a-633cb901ccb9",
+            "key": "by_name",
+            "terms": [
+              {
+                "field": "variety.name",
+                "direction": "ascending"
+              },
+              {
+                "system_field": "id",
+                "direction": "ascending"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7ebc-b76a-b5be193e7eb4",
+            "key": "read_with_grower",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "variety.grower",
+              "policy": "grower.member_or_admin"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7d19-b21e-6885be7432a3",
+            "key": "managed_with_grower",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "variety.grower",
+              "policy": "grower.owner_or_admin"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "variety.read_with_grower"
+            },
+            "ordering": "variety.by_name",
+            "projection": [
+              {
+                "field": "variety.name"
+              },
+              {
+                "field": "variety.flower_type"
+              },
+              {
+                "field": "variety.color"
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "variety.read_with_grower"
+            },
+            "projection": [
+              {
+                "field": "variety.name"
+              },
+              {
+                "field": "variety.flower_type"
+              },
+              {
+                "field": "variety.color"
+              },
+              {
+                "field": "variety.notes"
+              },
+              {
+                "association": "variety.grower",
+                "authorization": {
+                  "policy": "grower.member_or_admin"
+                }
+              },
+              {
+                "association": "variety.crops",
+                "authorization": {
+                  "policy": "crop.read_with_bed"
+                },
+                "ordering": "crop.newest_planting_first",
+                "projection": [
+                  {
+                    "association": "crop.bed",
+                    "authorization": {
+                      "policy": "bed.read_with_greenhouse"
+                    }
+                  },
+                  {
+                    "field": "crop.planting_date"
+                  },
+                  {
+                    "field": "crop.planted_area_m2"
+                  }
+                ]
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "variety.managed_with_grower"
+            },
+            "inputs": [
+              {
+                "field": "variety.name"
+              },
+              {
+                "field": "variety.flower_type"
+              },
+              {
+                "field": "variety.color"
+              },
+              {
+                "field": "variety.notes"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "variety.managed_with_grower"
+            },
+            "inputs": [
+              {
+                "field": "variety.name"
+              },
+              {
+                "field": "variety.flower_type"
+              },
+              {
+                "field": "variety.color"
+              },
+              {
+                "field": "variety.notes"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "variety.managed_with_grower"
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7a85-ae90-2f29581dcbae",
+        "key": "crop",
+        "name": "Crop",
+        "icon": "star",
+        "primary_descriptor": {
+          "association": "crop.variety"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7505-8b4a-8c456898fddb",
+            "key": "planting_date",
+            "name": "Planting date",
+            "type": "date",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7247-a40a-8e2de572d991",
+            "key": "ending_date",
+            "name": "Expected end of harvest",
+            "type": "date",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-77bc-b69d-cb6a1e73c572",
+            "key": "planted_area_m2",
+            "name": "Planted area (m²)",
+            "type": "decimal",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7b90-a030-68c6d087a906",
+            "key": "notes",
+            "name": "Notes",
+            "type": "long_text",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-73da-b153-60ac1af6617f",
+            "key": "bed",
+            "name": "Bed",
+            "targets": [
+              "bed"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict",
+            "immutable": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-771a-b915-5c69b6b1833f",
+            "key": "variety",
+            "name": "Variety",
+            "targets": [
+              "variety"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict"
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4873-7188-adb4-28cbb9b314dc",
+            "key": "forecasts",
+            "name": "Forecasts",
+            "kind": "direct",
+            "reference": "forecast.crop",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-78b2-b31c-dad1021cb051",
+            "key": "harvests",
+            "name": "Harvests",
+            "kind": "direct",
+            "reference": "harvest.crop",
+            "side": "referenced"
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7776-ab9d-e9cba8a1c1f0",
+            "key": "scans",
+            "name": "Scans",
+            "kind": "direct",
+            "reference": "scan.crop",
+            "side": "referenced"
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22e7e-4873-7626-a52d-57495a9c3e9b",
+            "key": "newest_planting_first",
+            "terms": [
+              {
+                "field": "crop.planting_date",
+                "direction": "descending"
+              },
+              {
+                "system_field": "id",
+                "direction": "descending"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7c17-96ac-7481128b28e8",
+            "key": "read_with_bed",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "crop.bed",
+              "policy": "bed.read_with_greenhouse"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7945-9726-9d61b000b390",
+            "key": "managed_with_bed",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "crop.bed",
+              "policy": "bed.managed_with_greenhouse"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "index": {
+            "authorization": {
+              "policy": "crop.read_with_bed"
+            },
+            "ordering": "crop.newest_planting_first",
+            "projection": [
+              {
+                "association": "crop.variety",
+                "authorization": {
+                  "policy": "variety.read_with_grower"
+                }
+              },
+              {
+                "association": "crop.bed",
+                "authorization": {
+                  "policy": "bed.read_with_greenhouse"
+                }
+              },
+              {
+                "field": "crop.planting_date"
+              },
+              {
+                "field": "crop.ending_date"
+              }
+            ]
+          },
+          "show": {
+            "authorization": {
+              "policy": "crop.read_with_bed"
+            },
+            "projection": [
+              {
+                "association": "crop.variety",
+                "authorization": {
+                  "policy": "variety.read_with_grower"
+                }
+              },
+              {
+                "association": "crop.bed",
+                "authorization": {
+                  "policy": "bed.read_with_greenhouse"
+                }
+              },
+              {
+                "field": "crop.planting_date"
+              },
+              {
+                "field": "crop.ending_date"
+              },
+              {
+                "field": "crop.planted_area_m2"
+              },
+              {
+                "field": "crop.notes"
+              },
+              {
+                "association": "crop.forecasts",
+                "authorization": {
+                  "policy": "forecast.read_with_crop"
+                },
+                "ordering": "forecast.by_target_week",
+                "projection": [
+                  {
+                    "field": "forecast.target_week"
+                  },
+                  {
+                    "field": "forecast.stems_p10"
+                  },
+                  {
+                    "field": "forecast.stems_p50"
+                  },
+                  {
+                    "field": "forecast.stems_p90"
+                  }
+                ],
+                "create_form": {
+                  "return_to": {
+                    "kind": "resource",
+                    "entity": "crop",
+                    "route": "show",
+                    "record": {
+                      "from": "scaffold_record"
+                    }
+                  }
+                }
+              },
+              {
+                "association": "crop.harvests",
+                "authorization": {
+                  "policy": "harvest.read_with_crop"
+                },
+                "ordering": "harvest.newest_first",
+                "projection": [
+                  {
+                    "field": "harvest.harvest_date"
+                  },
+                  {
+                    "field": "harvest.stems"
+                  },
+                  {
+                    "field": "harvest.grade"
+                  }
+                ],
+                "create_form": {
+                  "return_to": {
+                    "kind": "resource",
+                    "entity": "crop",
+                    "route": "show",
+                    "record": {
+                      "from": "scaffold_record"
+                    }
+                  }
+                }
+              },
+              {
+                "association": "crop.scans",
+                "authorization": {
+                  "policy": "scan.read_with_crop"
+                },
+                "ordering": "scan.newest_first",
+                "projection": [
+                  {
+                    "field": "scan.captured_at"
+                  },
+                  {
+                    "field": "scan.status"
+                  },
+                  {
+                    "field": "scan.stems_ready_to_cut"
+                  }
+                ],
+                "create_form": {
+                  "return_to": {
+                    "kind": "resource",
+                    "entity": "scan",
+                    "route": "show",
+                    "record": {
+                      "from": "mutation_record"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "crop.managed_with_bed"
+            },
+            "inputs": [
+              {
+                "association": "crop.variety"
+              },
+              {
+                "field": "crop.planting_date"
+              },
+              {
+                "field": "crop.ending_date"
+              },
+              {
+                "field": "crop.planted_area_m2"
+              },
+              {
+                "field": "crop.notes"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "crop.managed_with_bed"
+            },
+            "inputs": [
+              {
+                "association": "crop.variety"
+              },
+              {
+                "field": "crop.planting_date"
+              },
+              {
+                "field": "crop.ending_date"
+              },
+              {
+                "field": "crop.planted_area_m2"
+              },
+              {
+                "field": "crop.notes"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "crop.managed_with_bed"
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-763c-847f-e064cb0f8339",
+        "key": "forecast",
+        "name": "Forecast",
+        "icon": "calendar",
+        "primary_descriptor": {
+          "field": "forecast.target_week"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7bac-b5bd-f0493d0b4c49",
+            "key": "target_week",
+            "name": "Week of",
+            "type": "date",
+            "required": true,
+            "notes": "The Monday of the week the stems are expected."
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-734b-89ce-8f0a6d34f38b",
+            "key": "stems_p10",
+            "name": "Low (P10)",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22e7e-4873-7d8d-bf3b-6c0b27e079f2",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7a1e-8fab-7416f1c31d9d",
+            "key": "stems_p50",
+            "name": "Expected stems (P50)",
+            "type": "integer",
+            "required": true,
+            "validations": [
+              {
+                "subject_uuid": "01a22e7e-4873-7469-a385-94af4d446c36",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-784a-b301-f5a31822fc54",
+            "key": "stems_p90",
+            "name": "High (P90)",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22e7e-4873-7844-8df3-ddddc459a555",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-755a-bb15-e644a89a6d31",
+            "key": "issued_on",
+            "name": "Issued on",
+            "type": "date",
+            "required": true,
+            "default": {
+              "kind": "environment",
+              "name": "current_date"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-71a7-843d-b6f608d490dc",
+            "key": "model_version",
+            "name": "Model version",
+            "type": "short_text",
+            "required": false,
+            "notes": "Blank for a forecast a person entered; the forecasting model's version otherwise."
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-7338-9592-093886de9729",
+            "key": "crop",
+            "name": "Crop",
+            "targets": [
+              "crop"
+            ],
+            "required": true,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22e7e-4873-7cc4-8fa0-e27dffd5a6b1",
+            "key": "by_target_week",
+            "terms": [
+              {
+                "field": "forecast.target_week",
+                "direction": "ascending"
+              },
+              {
+                "system_field": "id",
+                "direction": "ascending"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7a77-ba81-b8e262395999",
+            "key": "read_with_crop",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "forecast.crop",
+              "policy": "crop.read_with_bed"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7bb7-928e-20d354414602",
+            "key": "managed_with_crop",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "forecast.crop",
+              "policy": "crop.managed_with_bed"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "forecast.read_with_crop"
+            },
+            "projection": [
+              {
+                "association": "forecast.crop",
+                "authorization": {
+                  "policy": "crop.read_with_bed"
+                }
+              },
+              {
+                "field": "forecast.target_week"
+              },
+              {
+                "field": "forecast.stems_p10"
+              },
+              {
+                "field": "forecast.stems_p50"
+              },
+              {
+                "field": "forecast.stems_p90"
+              },
+              {
+                "field": "forecast.issued_on"
+              },
+              {
+                "field": "forecast.model_version"
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "forecast.managed_with_crop"
+            },
+            "inputs": [
+              {
+                "field": "forecast.target_week"
+              },
+              {
+                "field": "forecast.stems_p10"
+              },
+              {
+                "field": "forecast.stems_p50"
+              },
+              {
+                "field": "forecast.stems_p90"
+              },
+              {
+                "field": "forecast.issued_on"
+              },
+              {
+                "field": "forecast.model_version"
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "forecast.managed_with_crop"
+            },
+            "inputs": [
+              {
+                "field": "forecast.target_week"
+              },
+              {
+                "field": "forecast.stems_p10"
+              },
+              {
+                "field": "forecast.stems_p50"
+              },
+              {
+                "field": "forecast.stems_p90"
+              },
+              {
+                "field": "forecast.issued_on"
+              },
+              {
+                "field": "forecast.model_version"
+              }
+            ],
+            "return_to": {
+              "kind": "resource",
+              "entity": "crop",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "forecast.crop"
+                  }
+                ]
+              }
+            }
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "forecast.managed_with_crop"
+            },
+            "return_to": {
+              "kind": "resource",
+              "entity": "crop",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "forecast.crop"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7cb6-9163-793bded330a8",
+        "key": "harvest",
+        "name": "Harvest",
+        "icon": "check",
+        "primary_descriptor": {
+          "field": "harvest.harvest_date"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7c24-8cbe-e5030084c6f1",
+            "key": "harvest_date",
+            "name": "Harvest date",
+            "type": "date",
+            "required": true,
+            "default": {
+              "kind": "environment",
+              "name": "current_date"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7013-a912-bc2b2c41ff3f",
+            "key": "grade",
+            "name": "Grade",
+            "type": "enum",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": "standard"
+            },
+            "settings": {
+              "values": [
+                {
+                  "subject_uuid": "01a22e7e-4873-7008-9e91-7f8bd09bccc5",
+                  "key": "premium",
+                  "name": "Premium"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-732a-a868-5dbd925e3ac3",
+                  "key": "standard",
+                  "name": "Standard"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-7ee7-82d7-64ad3076f81c",
+                  "key": "seconds",
+                  "name": "Seconds"
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7880-a439-ef6f736fe0de",
+            "key": "stems",
+            "name": "Stems cut",
+            "type": "integer",
+            "required": true,
+            "validations": [
+              {
+                "subject_uuid": "01a22e7e-4873-7b47-a69e-c45f60645078",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7d10-bc21-e64e86ffbd71",
+            "key": "notes",
+            "name": "Notes",
+            "type": "long_text",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-72fc-9be8-ff6e53e9d763",
+            "key": "crop",
+            "name": "Crop",
+            "targets": [
+              "crop"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict",
+            "immutable": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7675-bc14-294c24c34814",
+            "key": "recorded_by",
+            "name": "Recorded by",
+            "targets": [
+              "user"
+            ],
+            "required": false,
+            "on_referenced_deleted": "nullify_reference"
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22e7e-4873-737f-807d-5e55e402721f",
+            "key": "newest_first",
+            "terms": [
+              {
+                "field": "harvest.harvest_date",
+                "direction": "descending"
+              },
+              {
+                "system_field": "id",
+                "direction": "descending"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7a05-b18e-b2af2cfc6f40",
+            "key": "read_with_crop",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "harvest.crop",
+              "policy": "crop.read_with_bed"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-73bd-8c50-8a4d755b88a1",
+            "key": "recorded_by_crew",
+            "operation": "record",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "harvest.crop",
+              "policy": "crop.read_with_bed"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7899-a694-1173a67f72ae",
+            "key": "recorder_or_owner",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "and",
+              "expressions": [
+                {
+                  "kind": "matches_policy",
+                  "association": "harvest.crop",
+                  "policy": "crop.read_with_bed"
+                },
+                {
+                  "kind": "or",
+                  "expressions": [
+                    {
+                      "kind": "comparison",
+                      "left": {
+                        "target": {
+                          "association": "harvest.recorded_by"
+                        }
+                      },
+                      "operator": "equals",
+                      "right": {
+                        "kind": "environment",
+                        "name": "current_account"
+                      }
+                    },
+                    {
+                      "kind": "matches_policy",
+                      "association": "harvest.crop",
+                      "policy": "crop.managed_with_bed"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "harvest.read_with_crop"
+            },
+            "projection": [
+              {
+                "association": "harvest.crop",
+                "authorization": {
+                  "policy": "crop.read_with_bed"
+                }
+              },
+              {
+                "field": "harvest.harvest_date"
+              },
+              {
+                "field": "harvest.grade"
+              },
+              {
+                "field": "harvest.stems"
+              },
+              {
+                "field": "harvest.notes"
+              },
+              {
+                "association": "harvest.recorded_by",
+                "authorization": "public"
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "harvest.recorded_by_crew"
+            },
+            "inputs": [
+              {
+                "field": "harvest.harvest_date"
+              },
+              {
+                "field": "harvest.grade"
+              },
+              {
+                "field": "harvest.stems"
+              },
+              {
+                "field": "harvest.notes"
+              }
+            ],
+            "bindings": [
+              {
+                "reference": "harvest.recorded_by",
+                "value": {
+                  "kind": "environment",
+                  "name": "current_account"
+                }
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "harvest.recorder_or_owner"
+            },
+            "inputs": [
+              {
+                "field": "harvest.harvest_date"
+              },
+              {
+                "field": "harvest.grade"
+              },
+              {
+                "field": "harvest.stems"
+              },
+              {
+                "field": "harvest.notes"
+              }
+            ],
+            "return_to": {
+              "kind": "resource",
+              "entity": "crop",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "harvest.crop"
+                  }
+                ]
+              }
+            }
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "harvest.recorder_or_owner"
+            },
+            "return_to": {
+              "kind": "resource",
+              "entity": "crop",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "harvest.crop"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7b65-be87-92c506c1257d",
+        "key": "scan",
+        "name": "Scan",
+        "icon": "camera",
+        "primary_descriptor": {
+          "field": "scan.captured_at"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7b25-a5e0-4aa1604446e5",
+            "key": "captured_at",
+            "name": "Captured at",
+            "type": "datetime",
+            "required": true,
+            "default": {
+              "kind": "environment",
+              "name": "current_time"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7c25-8efd-bdf19f6f3c05",
+            "key": "source",
+            "name": "Source",
+            "type": "enum",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": "phone"
+            },
+            "settings": {
+              "values": [
+                {
+                  "subject_uuid": "01a22e7e-4873-72ec-9293-277aeddf5042",
+                  "key": "phone",
+                  "name": "Phone"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-79c4-bf12-09975a5999fb",
+                  "key": "tablet",
+                  "name": "Tablet"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-7200-a97d-60ccafa6b2bb",
+                  "key": "drone",
+                  "name": "Drone"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-7f54-9aa2-d37647d3b221",
+                  "key": "fixed_camera",
+                  "name": "Fixed camera"
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-76a6-af82-dbfbfe147312",
+            "key": "status",
+            "name": "Status",
+            "type": "enum",
+            "required": true,
+            "notes": "Set by the computer vision pipeline after Compile; never on a form.",
+            "default": {
+              "kind": "literal",
+              "value": "uploaded"
+            },
+            "settings": {
+              "values": [
+                {
+                  "subject_uuid": "01a22e7e-4873-7a59-9577-011638eec8d4",
+                  "key": "uploaded",
+                  "name": "Waiting for analysis"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-70a4-8d04-fe2cb3756430",
+                  "key": "processing",
+                  "name": "Analyzing"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-7830-915a-0c0ad7cbbb30",
+                  "key": "processed",
+                  "name": "Analyzed"
+                },
+                {
+                  "subject_uuid": "01a22e7e-4873-72cf-817f-76a239a3d145",
+                  "key": "failed",
+                  "name": "Analysis failed"
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-73c4-b7ac-3d5a71573b4a",
+            "key": "stems_ready_to_cut",
+            "name": "Stems ready to cut",
+            "type": "integer",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a22e7e-4873-737f-abd0-ca57e9e914b0",
+                "key": "not_negative",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "notes": "Stems the vision model sees ready, or nearly ready, to cut when the photos were taken. A snapshot of the crop, not a forecast."
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-771e-868d-aa5eeac9f92e",
+            "key": "stage_counts",
+            "name": "Counts by stage",
+            "type": "json",
+            "required": false,
+            "notes": "Counts per bloom stage from the model, such as {\"tight_bud\": 420, \"color_showing\": 260, \"open\": 35}."
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-75e5-ac99-1bb1f1797dac",
+            "key": "model_version",
+            "name": "Model version",
+            "type": "short_text",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7564-bd43-f406b7cb42d0",
+            "key": "notes",
+            "name": "Notes",
+            "type": "long_text",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-781f-bda4-b97102d1f813",
+            "key": "crop",
+            "name": "Crop",
+            "targets": [
+              "crop"
+            ],
+            "required": true,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7aac-98d0-834b84a08916",
+            "key": "captured_by",
+            "name": "Captured by",
+            "targets": [
+              "user"
+            ],
+            "required": false,
+            "on_referenced_deleted": "nullify_reference"
+          }
+        ],
+        "associations": [
+          {
+            "subject_uuid": "01a22e7e-4873-7d17-a98c-aa800f355660",
+            "key": "photos",
+            "name": "Photos",
+            "kind": "direct",
+            "reference": "scan_photo.scan",
+            "side": "referenced"
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a22e7e-4873-72a5-b120-a59588c016b7",
+            "key": "newest_first",
+            "terms": [
+              {
+                "field": "scan.captured_at",
+                "direction": "descending"
+              },
+              {
+                "system_field": "id",
+                "direction": "descending"
+              }
+            ]
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7842-870e-47ccd01c9896",
+            "key": "read_with_crop",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "scan.crop",
+              "policy": "crop.read_with_bed"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7865-988d-d068d6057276",
+            "key": "recorded_by_crew",
+            "operation": "record",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "scan.crop",
+              "policy": "crop.read_with_bed"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7384-9715-8fbd0ae76afc",
+            "key": "recorder_or_owner",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "and",
+              "expressions": [
+                {
+                  "kind": "matches_policy",
+                  "association": "scan.crop",
+                  "policy": "crop.read_with_bed"
+                },
+                {
+                  "kind": "or",
+                  "expressions": [
+                    {
+                      "kind": "comparison",
+                      "left": {
+                        "target": {
+                          "association": "scan.captured_by"
+                        }
+                      },
+                      "operator": "equals",
+                      "right": {
+                        "kind": "environment",
+                        "name": "current_account"
+                      }
+                    },
+                    {
+                      "kind": "matches_policy",
+                      "association": "scan.crop",
+                      "policy": "crop.managed_with_bed"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "edit",
+            "update",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "scan.read_with_crop"
+            },
+            "projection": [
+              {
+                "association": "scan.crop",
+                "authorization": {
+                  "policy": "crop.read_with_bed"
+                }
+              },
+              {
+                "field": "scan.captured_at"
+              },
+              {
+                "field": "scan.source"
+              },
+              {
+                "field": "scan.status"
+              },
+              {
+                "field": "scan.stems_ready_to_cut"
+              },
+              {
+                "field": "scan.stage_counts"
+              },
+              {
+                "field": "scan.model_version"
+              },
+              {
+                "field": "scan.notes"
+              },
+              {
+                "association": "scan.captured_by",
+                "authorization": "public"
+              },
+              {
+                "association": "scan.photos",
+                "authorization": {
+                  "policy": "scan_photo.read_with_scan"
+                },
+                "projection": [
+                  {
+                    "field": "scan_photo.image"
+                  },
+                  {
+                    "field": "scan_photo.caption"
+                  }
+                ],
+                "create_form": {
+                  "return_to": {
+                    "kind": "resource",
+                    "entity": "scan",
+                    "route": "show",
+                    "record": {
+                      "from": "scaffold_record"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "scan.recorded_by_crew"
+            },
+            "inputs": [
+              {
+                "field": "scan.captured_at"
+              },
+              {
+                "field": "scan.source"
+              },
+              {
+                "field": "scan.notes"
+              }
+            ],
+            "bindings": [
+              {
+                "reference": "scan.captured_by",
+                "value": {
+                  "kind": "environment",
+                  "name": "current_account"
+                }
+              }
+            ]
+          },
+          "update": {
+            "authorization": {
+              "policy": "scan.recorder_or_owner"
+            },
+            "inputs": [
+              {
+                "field": "scan.captured_at"
+              },
+              {
+                "field": "scan.source"
+              },
+              {
+                "field": "scan.notes"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "scan.recorder_or_owner"
+            },
+            "return_to": {
+              "kind": "resource",
+              "entity": "crop",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "scan.crop"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7474-a090-dc22d275cad9",
+        "key": "scan_photo",
+        "name": "Scan photo",
+        "icon": "photo",
+        "primary_descriptor": {
+          "system_field": "created_at"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22e7e-4873-7ad2-ad6d-4e0975a1ceb6",
+            "key": "image",
+            "name": "Photo",
+            "type": "image",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-72b8-a7a2-22e750f1c5cf",
+            "key": "caption",
+            "name": "Caption",
+            "type": "short_text",
+            "required": false
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a22e7e-4873-7f6d-9f50-96667d8971c6",
+            "key": "scan",
+            "name": "Scan",
+            "targets": [
+              "scan"
+            ],
+            "required": true,
+            "on_referenced_deleted": "delete_referencing_record",
+            "immutable": true
+          }
+        ],
+        "policies": [
+          {
+            "subject_uuid": "01a22e7e-4873-7f4b-88b0-f45ad1dc0996",
+            "key": "read_with_scan",
+            "operation": "read",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "scan_photo.scan",
+              "policy": "scan.read_with_crop"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7feb-bf08-ea5e3a867aee",
+            "key": "added_with_scan",
+            "operation": "record",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "scan_photo.scan",
+              "policy": "scan.read_with_crop"
+            }
+          },
+          {
+            "subject_uuid": "01a22e7e-4873-7a6f-8db3-5344542a65fa",
+            "key": "managed_with_scan",
+            "operation": "manage",
+            "allow_when": {
+              "kind": "matches_policy",
+              "association": "scan_photo.scan",
+              "policy": "scan.recorder_or_owner"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "show",
+            "destroy"
+          ],
+          "show": {
+            "authorization": {
+              "policy": "scan_photo.read_with_scan"
+            },
+            "projection": [
+              {
+                "field": "scan_photo.image"
+              },
+              {
+                "field": "scan_photo.caption"
+              },
+              {
+                "association": "scan_photo.scan",
+                "authorization": {
+                  "policy": "scan.read_with_crop"
+                }
+              }
+            ]
+          },
+          "create": {
+            "authorization": {
+              "policy": "scan_photo.added_with_scan"
+            },
+            "inputs": [
+              {
+                "field": "scan_photo.image"
+              },
+              {
+                "field": "scan_photo.caption"
+              }
+            ]
+          },
+          "destroy": {
+            "authorization": {
+              "policy": "scan_photo.managed_with_scan"
+            },
+            "return_to": {
+              "kind": "resource",
+              "entity": "scan",
+              "route": "show",
+              "record": {
+                "from": "mutation_record",
+                "through": [
+                  {
+                    "association": "scan_photo.scan"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a22e7e-4873-705d-a60b-39c549b17ae2",
+        "key": "sam",
+        "entity": "user",
+        "fields": [
+          {
+            "field": "user.name",
+            "value": {
+              "kind": "literal",
+              "value": "Sam Rivera"
+            }
+          },
+          {
+            "field": "user.admin",
+            "value": {
+              "kind": "literal",
+              "value": true
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "sam@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "floria demo pass"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-756d-8aa1-ea5c59e93af1",
+        "key": "maya",
+        "entity": "user",
+        "fields": [
+          {
+            "field": "user.name",
+            "value": {
+              "kind": "literal",
+              "value": "Maya Ortiz"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "maya@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "floria demo pass"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7634-b4fe-67aa899563ea",
+        "key": "leo",
+        "entity": "user",
+        "fields": [
+          {
+            "field": "user.name",
+            "value": {
+              "kind": "literal",
+              "value": "Leo Park"
+            }
+          },
+          {
+            "field": "user.language",
+            "value": {
+              "kind": "literal",
+              "value": "es"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "leo@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "floria demo pass"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7577-8ee7-2f94f4efc04f",
+        "key": "priya",
+        "entity": "user",
+        "fields": [
+          {
+            "field": "user.name",
+            "value": {
+              "kind": "literal",
+              "value": "Priya Shah"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "value": "priya@example.com"
+            }
+          ],
+          "credentials": [
+            {
+              "kind": "password",
+              "value": "floria demo pass"
+            }
+          ]
+        }
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7e68-8747-7b0ccdde1cb9",
+        "key": "willow_creek",
+        "entity": "grower",
+        "fields": [
+          {
+            "field": "grower.name",
+            "value": {
+              "kind": "literal",
+              "value": "Willow Creek Flowers"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-726b-821e-4aca77da7b1a",
+        "key": "sunridge",
+        "entity": "grower",
+        "fields": [
+          {
+            "field": "grower.name",
+            "value": {
+              "kind": "literal",
+              "value": "Sunridge Blooms"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-732c-8ffe-210d94845069",
+        "key": "maya_willow",
+        "entity": "membership",
+        "fields": [
+          {
+            "field": "membership.role",
+            "value": {
+              "kind": "literal",
+              "value": "owner"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "membership.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.willow_creek"
+            }
+          },
+          {
+            "reference": "membership.user",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.maya"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7e95-8608-7958c6a10f1b",
+        "key": "leo_willow",
+        "entity": "membership",
+        "fields": [
+          {
+            "field": "membership.role",
+            "value": {
+              "kind": "literal",
+              "value": "staff"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "membership.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.willow_creek"
+            }
+          },
+          {
+            "reference": "membership.user",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.leo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-72a3-ada6-512d826297b3",
+        "key": "priya_sunridge",
+        "entity": "membership",
+        "fields": [
+          {
+            "field": "membership.role",
+            "value": {
+              "kind": "literal",
+              "value": "owner"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "membership.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.sunridge"
+            }
+          },
+          {
+            "reference": "membership.user",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.priya"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-76d1-a752-c06d6ab4203d",
+        "key": "north_field",
+        "entity": "farm",
+        "fields": [
+          {
+            "field": "farm.name",
+            "value": {
+              "kind": "literal",
+              "value": "North Field"
+            }
+          },
+          {
+            "field": "farm.location",
+            "value": {
+              "kind": "literal",
+              "value": "Sebastopol, CA"
+            }
+          },
+          {
+            "field": "farm.lat",
+            "value": {
+              "kind": "literal",
+              "value": "38.4021"
+            }
+          },
+          {
+            "field": "farm.lon",
+            "value": {
+              "kind": "literal",
+              "value": "-122.8239"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "farm.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.willow_creek"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-72aa-bddd-34385de9614b",
+        "key": "sunridge_home",
+        "entity": "farm",
+        "fields": [
+          {
+            "field": "farm.name",
+            "value": {
+              "kind": "literal",
+              "value": "Home Farm"
+            }
+          },
+          {
+            "field": "farm.location",
+            "value": {
+              "kind": "literal",
+              "value": "Hood River, OR"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "farm.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.sunridge"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-789a-90b3-d85a3ecea0a1",
+        "key": "tunnel_1",
+        "entity": "greenhouse",
+        "fields": [
+          {
+            "field": "greenhouse.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "Tunnel 1"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "greenhouse.farm",
+            "value": {
+              "kind": "reference_record",
+              "record": "farm.north_field"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-766b-bc36-0c7d894d3961",
+        "key": "house_a",
+        "entity": "greenhouse",
+        "fields": [
+          {
+            "field": "greenhouse.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "Greenhouse A"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "greenhouse.farm",
+            "value": {
+              "kind": "reference_record",
+              "record": "farm.north_field"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-79d4-9ebc-a020518e934e",
+        "key": "sun_house",
+        "entity": "greenhouse",
+        "fields": [
+          {
+            "field": "greenhouse.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "Main house"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "greenhouse.farm",
+            "value": {
+              "kind": "reference_record",
+              "record": "farm.sunridge_home"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-745d-a319-466a83bf50d4",
+        "key": "t1_b1",
+        "entity": "bed",
+        "fields": [
+          {
+            "field": "bed.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "T1-B1"
+            }
+          },
+          {
+            "field": "bed.area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "30"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "bed.greenhouse",
+            "value": {
+              "kind": "reference_record",
+              "record": "greenhouse.tunnel_1"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7a3e-bde5-e6890158de02",
+        "key": "t1_b2",
+        "entity": "bed",
+        "fields": [
+          {
+            "field": "bed.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "T1-B2"
+            }
+          },
+          {
+            "field": "bed.area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "30"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "bed.greenhouse",
+            "value": {
+              "kind": "reference_record",
+              "record": "greenhouse.tunnel_1"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-775c-89ec-1b66a60bbf99",
+        "key": "ga_b1",
+        "entity": "bed",
+        "fields": [
+          {
+            "field": "bed.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "GA-B1"
+            }
+          },
+          {
+            "field": "bed.area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "24"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "bed.greenhouse",
+            "value": {
+              "kind": "reference_record",
+              "record": "greenhouse.house_a"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-797b-b870-fad8da0cdbd4",
+        "key": "mh_b1",
+        "entity": "bed",
+        "fields": [
+          {
+            "field": "bed.identifier",
+            "value": {
+              "kind": "literal",
+              "value": "MH-B1"
+            }
+          },
+          {
+            "field": "bed.area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "20"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "bed.greenhouse",
+            "value": {
+              "kind": "reference_record",
+              "record": "greenhouse.sun_house"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-716d-87e8-aefbff23ec84",
+        "key": "potomac_white",
+        "entity": "variety",
+        "fields": [
+          {
+            "field": "variety.name",
+            "value": {
+              "kind": "literal",
+              "value": "Potomac White"
+            }
+          },
+          {
+            "field": "variety.flower_type",
+            "value": {
+              "kind": "literal",
+              "value": "Snapdragon"
+            }
+          },
+          {
+            "field": "variety.color",
+            "value": {
+              "kind": "literal",
+              "value": "White"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "variety.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.willow_creek"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-71f7-92eb-67337c48ed13",
+        "key": "rosanne_brown",
+        "entity": "variety",
+        "fields": [
+          {
+            "field": "variety.name",
+            "value": {
+              "kind": "literal",
+              "value": "Rosanne Brown"
+            }
+          },
+          {
+            "field": "variety.flower_type",
+            "value": {
+              "kind": "literal",
+              "value": "Lisianthus"
+            }
+          },
+          {
+            "field": "variety.color",
+            "value": {
+              "kind": "literal",
+              "value": "Café brown"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "variety.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.willow_creek"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7bb6-9bb3-2e77827ea661",
+        "key": "amandine_pink",
+        "entity": "variety",
+        "fields": [
+          {
+            "field": "variety.name",
+            "value": {
+              "kind": "literal",
+              "value": "Amandine Pink"
+            }
+          },
+          {
+            "field": "variety.flower_type",
+            "value": {
+              "kind": "literal",
+              "value": "Ranunculus"
+            }
+          },
+          {
+            "field": "variety.color",
+            "value": {
+              "kind": "literal",
+              "value": "Pink"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "variety.grower",
+            "value": {
+              "kind": "reference_record",
+              "record": "grower.sunridge"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-731c-b93d-c19194fd85b6",
+        "key": "snap_t1b1",
+        "entity": "crop",
+        "fields": [
+          {
+            "field": "crop.planting_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-09-15"
+            }
+          },
+          {
+            "field": "crop.ending_date",
+            "value": {
+              "kind": "literal",
+              "value": "2027-01-15"
+            }
+          },
+          {
+            "field": "crop.planted_area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "30"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "crop.bed",
+            "value": {
+              "kind": "reference_record",
+              "record": "bed.t1_b1"
+            }
+          },
+          {
+            "reference": "crop.variety",
+            "value": {
+              "kind": "reference_record",
+              "record": "variety.potomac_white"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-72a0-b714-e7ed4adc7f92",
+        "key": "snap_gab1",
+        "entity": "crop",
+        "fields": [
+          {
+            "field": "crop.planting_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-09-29"
+            }
+          },
+          {
+            "field": "crop.ending_date",
+            "value": {
+              "kind": "literal",
+              "value": "2027-01-31"
+            }
+          },
+          {
+            "field": "crop.planted_area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "24"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "crop.bed",
+            "value": {
+              "kind": "reference_record",
+              "record": "bed.ga_b1"
+            }
+          },
+          {
+            "reference": "crop.variety",
+            "value": {
+              "kind": "reference_record",
+              "record": "variety.potomac_white"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7cea-8403-f72cd24d94f2",
+        "key": "lis_t1b2",
+        "entity": "crop",
+        "fields": [
+          {
+            "field": "crop.planting_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-08-20"
+            }
+          },
+          {
+            "field": "crop.ending_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-20"
+            }
+          },
+          {
+            "field": "crop.planted_area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "30"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "crop.bed",
+            "value": {
+              "kind": "reference_record",
+              "record": "bed.t1_b2"
+            }
+          },
+          {
+            "reference": "crop.variety",
+            "value": {
+              "kind": "reference_record",
+              "record": "variety.rosanne_brown"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-74d6-bce1-82004b2f5fee",
+        "key": "ranunculus_mh",
+        "entity": "crop",
+        "fields": [
+          {
+            "field": "crop.planting_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-10-10"
+            }
+          },
+          {
+            "field": "crop.planted_area_m2",
+            "value": {
+              "kind": "literal",
+              "value": "20"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "crop.bed",
+            "value": {
+              "kind": "reference_record",
+              "record": "bed.mh_b1"
+            }
+          },
+          {
+            "reference": "crop.variety",
+            "value": {
+              "kind": "reference_record",
+              "record": "variety.amandine_pink"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-71d7-8c93-4c1c2e387653",
+        "key": "snap_t1b1_w48",
+        "entity": "forecast",
+        "fields": [
+          {
+            "field": "forecast.target_week",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-23"
+            }
+          },
+          {
+            "field": "forecast.stems_p10",
+            "value": {
+              "kind": "literal",
+              "value": 400
+            }
+          },
+          {
+            "field": "forecast.stems_p50",
+            "value": {
+              "kind": "literal",
+              "value": 520
+            }
+          },
+          {
+            "field": "forecast.stems_p90",
+            "value": {
+              "kind": "literal",
+              "value": 610
+            }
+          },
+          {
+            "field": "forecast.issued_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-16"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "forecast.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-75de-8c76-b0b5fdd9a7a5",
+        "key": "snap_t1b1_w49",
+        "entity": "forecast",
+        "fields": [
+          {
+            "field": "forecast.target_week",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-30"
+            }
+          },
+          {
+            "field": "forecast.stems_p10",
+            "value": {
+              "kind": "literal",
+              "value": 450
+            }
+          },
+          {
+            "field": "forecast.stems_p50",
+            "value": {
+              "kind": "literal",
+              "value": 600
+            }
+          },
+          {
+            "field": "forecast.stems_p90",
+            "value": {
+              "kind": "literal",
+              "value": 720
+            }
+          },
+          {
+            "field": "forecast.issued_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-23"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "forecast.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7c67-aa24-e866d3854ed2",
+        "key": "snap_t1b1_w50",
+        "entity": "forecast",
+        "fields": [
+          {
+            "field": "forecast.target_week",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07"
+            }
+          },
+          {
+            "field": "forecast.stems_p10",
+            "value": {
+              "kind": "literal",
+              "value": 700
+            }
+          },
+          {
+            "field": "forecast.stems_p50",
+            "value": {
+              "kind": "literal",
+              "value": 900
+            }
+          },
+          {
+            "field": "forecast.stems_p90",
+            "value": {
+              "kind": "literal",
+              "value": 1050
+            }
+          },
+          {
+            "field": "forecast.issued_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-23"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "forecast.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7ee4-9a2e-88e95572031e",
+        "key": "snap_gab1_w50",
+        "entity": "forecast",
+        "fields": [
+          {
+            "field": "forecast.target_week",
+            "value": {
+              "kind": "literal",
+              "value": "2026-12-07"
+            }
+          },
+          {
+            "field": "forecast.stems_p10",
+            "value": {
+              "kind": "literal",
+              "value": 380
+            }
+          },
+          {
+            "field": "forecast.stems_p50",
+            "value": {
+              "kind": "literal",
+              "value": 500
+            }
+          },
+          {
+            "field": "forecast.stems_p90",
+            "value": {
+              "kind": "literal",
+              "value": 610
+            }
+          },
+          {
+            "field": "forecast.issued_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-23"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "forecast.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_gab1"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7dd0-b2a8-7e33b82b4fe4",
+        "key": "lis_w48",
+        "entity": "forecast",
+        "fields": [
+          {
+            "field": "forecast.target_week",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-23"
+            }
+          },
+          {
+            "field": "forecast.stems_p10",
+            "value": {
+              "kind": "literal",
+              "value": 220
+            }
+          },
+          {
+            "field": "forecast.stems_p50",
+            "value": {
+              "kind": "literal",
+              "value": 280
+            }
+          },
+          {
+            "field": "forecast.stems_p90",
+            "value": {
+              "kind": "literal",
+              "value": 330
+            }
+          },
+          {
+            "field": "forecast.issued_on",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-16"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "forecast.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.lis_t1b2"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-774e-86b1-ee4db8a6ab31",
+        "key": "snap_t1b1_premium",
+        "entity": "harvest",
+        "fields": [
+          {
+            "field": "harvest.harvest_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-24"
+            }
+          },
+          {
+            "field": "harvest.grade",
+            "value": {
+              "kind": "literal",
+              "value": "premium"
+            }
+          },
+          {
+            "field": "harvest.stems",
+            "value": {
+              "kind": "literal",
+              "value": 380
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "harvest.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          },
+          {
+            "reference": "harvest.recorded_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.leo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-70e1-a557-8c1625101cb5",
+        "key": "snap_t1b1_standard",
+        "entity": "harvest",
+        "fields": [
+          {
+            "field": "harvest.harvest_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-24"
+            }
+          },
+          {
+            "field": "harvest.grade",
+            "value": {
+              "kind": "literal",
+              "value": "standard"
+            }
+          },
+          {
+            "field": "harvest.stems",
+            "value": {
+              "kind": "literal",
+              "value": 90
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "harvest.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          },
+          {
+            "reference": "harvest.recorded_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.leo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-72eb-a53c-a16a280ebdb4",
+        "key": "lis_premium",
+        "entity": "harvest",
+        "fields": [
+          {
+            "field": "harvest.harvest_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-26"
+            }
+          },
+          {
+            "field": "harvest.grade",
+            "value": {
+              "kind": "literal",
+              "value": "premium"
+            }
+          },
+          {
+            "field": "harvest.stems",
+            "value": {
+              "kind": "literal",
+              "value": 210
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "harvest.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.lis_t1b2"
+            }
+          },
+          {
+            "reference": "harvest.recorded_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.maya"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-784b-9ac5-860782691287",
+        "key": "lis_seconds",
+        "entity": "harvest",
+        "fields": [
+          {
+            "field": "harvest.harvest_date",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-26"
+            }
+          },
+          {
+            "field": "harvest.grade",
+            "value": {
+              "kind": "literal",
+              "value": "seconds"
+            }
+          },
+          {
+            "field": "harvest.stems",
+            "value": {
+              "kind": "literal",
+              "value": 35
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "harvest.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.lis_t1b2"
+            }
+          },
+          {
+            "reference": "harvest.recorded_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.maya"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7ac4-8b87-3d67d98c3b8b",
+        "key": "snap_t1b1_nov27",
+        "entity": "scan",
+        "fields": [
+          {
+            "field": "scan.captured_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-27T15:00:00Z"
+            }
+          },
+          {
+            "field": "scan.source",
+            "value": {
+              "kind": "literal",
+              "value": "phone"
+            }
+          },
+          {
+            "field": "scan.status",
+            "value": {
+              "kind": "literal",
+              "value": "processed"
+            }
+          },
+          {
+            "field": "scan.stems_ready_to_cut",
+            "value": {
+              "kind": "literal",
+              "value": 610
+            }
+          },
+          {
+            "field": "scan.model_version",
+            "value": {
+              "kind": "literal",
+              "value": "stage-counter-0.1"
+            }
+          },
+          {
+            "field": "scan.stage_counts",
+            "value": {
+              "kind": "literal",
+              "value": {
+                "tight_bud": 420,
+                "color_showing": 260,
+                "open": 35
+              }
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "scan.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          },
+          {
+            "reference": "scan.captured_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.leo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7dfe-8153-0eabade9a083",
+        "key": "snap_t1b1_nov30",
+        "entity": "scan",
+        "fields": [
+          {
+            "field": "scan.captured_at",
+            "value": {
+              "kind": "literal",
+              "value": "2026-11-30T14:30:00Z"
+            }
+          },
+          {
+            "field": "scan.source",
+            "value": {
+              "kind": "literal",
+              "value": "phone"
+            }
+          },
+          {
+            "field": "scan.status",
+            "value": {
+              "kind": "literal",
+              "value": "uploaded"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "scan.crop",
+            "value": {
+              "kind": "reference_record",
+              "record": "crop.snap_t1b1"
+            }
+          },
+          {
+            "reference": "scan.captured_by",
+            "value": {
+              "kind": "reference_record",
+              "record": "user.leo"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-721c-b561-eb75d1ddefc1",
+        "key": "nov27_row_a",
+        "entity": "scan_photo",
+        "fields": [
+          {
+            "field": "scan_photo.caption",
+            "value": {
+              "kind": "literal",
+              "value": "Row A, north end"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "scan_photo.scan",
+            "value": {
+              "kind": "reference_record",
+              "record": "scan.snap_t1b1_nov27"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-75d3-bdf5-df5db8cb2678",
+        "key": "nov27_row_b",
+        "entity": "scan_photo",
+        "fields": [
+          {
+            "field": "scan_photo.caption",
+            "value": {
+              "kind": "literal",
+              "value": "Row B, south end"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "scan_photo.scan",
+            "value": {
+              "kind": "reference_record",
+              "record": "scan.snap_t1b1_nov27"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22e7e-4873-7223-a030-ce5f9ba9c91e",
+        "key": "nov30_row_a",
+        "entity": "scan_photo",
+        "fields": [
+          {
+            "field": "scan_photo.caption",
+            "value": {
+              "kind": "literal",
+              "value": "Row A"
+            }
+          }
+        ],
+        "references": [
+          {
+            "reference": "scan_photo.scan",
+            "value": {
+              "kind": "reference_record",
+              "record": "scan.snap_t1b1_nov30"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

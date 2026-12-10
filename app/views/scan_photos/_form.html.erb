@@ -1,0 +1,23 @@
+<%# locals: (scan_photo:, cancel_to:, parent_record:, form_url:) %>
+<%= form_with model: [parent_record, scan_photo],
+  url: form_url,
+  html: {novalidate: true},
+  class: "space-y-6" do |form| %>
+  <%= render "shared/ui/form_errors", errors: scan_photo.errors,
+    field_ids: {image: form.field_id(:image), caption: form.field_id(:caption)},
+    title: t(".errors"), id: form.field_id(:errors) %>
+
+  <%= render "shared/ui/field", form:, attribute: :image do |aria| %>
+    <%= form.label :image, class: "label" %>
+    <%= form.file_field :image, accept: "image/*", required: !scan_photo.image.attached?, class: "input w-full", aria: %>
+  <% end %>
+  <%= render "shared/ui/field", form:, attribute: :caption do |aria| %>
+    <%= form.label :caption, class: "label" %>
+    <%= form.text_field :caption, class: "input w-full", aria: %>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.button class: "btn", data: {size: "lg"} %>
+    <%= link_to t(".cancel"), cancel_to, class: "btn", data: {variant: "ghost", size: "lg"} %>
+  </div>
+<% end %>

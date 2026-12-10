@@ -1,0 +1,116 @@
+---
+en:
+  activerecord:
+    errors:
+      models:
+        membership:
+          attributes:
+            user:
+              already_on_a_team: is already on a grower's team
+        scan:
+          attributes:
+            stage_counts:
+              counts_per_stage: "must list one whole, non-negative count per bloom stage, such as {\"tight_bud\": 420}"
+  yields:
+    week_of: Week of %{date}
+    stems:
+      one: "%{stems} stem"
+      other: "%{stems} stems"
+    stages:
+      tight_bud: Tight bud
+      color_showing: Showing color
+      open: Open
+    forecast_vs_actual:
+      heading: Forecast vs. actual
+      legend: The shaded band runs from the low (P10) to the high (P90) forecast, the line marks the expected stems (P50), and the bar shows stems cut.
+      expected: expected %{p50} (%{p10}–%{p90})
+      no_forecast: no forecast
+      cut:
+        one: "%{stems} stem cut"
+        other: "%{stems} stems cut"
+      not_cut: not cut yet
+      empty: No forecasts or harvests yet.
+      latest_scan_html: "Latest analyzed scan (%{date}): <strong>%{stems} stems</strong> ready, or nearly ready, to cut."
+    weekly:
+      heading: Week by week, all beds
+      week: Week
+      expected: Expected
+      cut: Cut
+      by_bed: By bed
+      empty: No forecasts or harvests in the last 8 or next 12 weeks.
+    overview:
+      label: This week across your crops
+      expected_this_week: Expected this week
+      week_of_all_crops: Week of %{date}, all crops
+      cut_last_week: Cut last week
+      range_all_grades: "%{from}–%{to}, all grades"
+      scans_waiting: Scans waiting
+      scans_waiting_hint: Waiting for or in analysis
+    variety:
+      summary: Variety summary
+      expected_next_two_weeks: Expected, this and next week
+      all_beds_p50: All beds, expected (P50)
+      cut_so_far: Cut so far
+      all_grades: All grades
+      beds: Beds
+    bed:
+      this_season: This season
+      forecast_to_date: Forecast to date
+      cut_to_date: Cut to date
+      stems_per_m2: Stems cut per m²
+      premium_share: Premium share
+  farms:
+    index:
+      new_action: Add Farm
+    greenhouses:
+      beds_in: Beds in %{greenhouse}
+      no_beds: No beds yet
+  languages:
+    label: Language
+    short:
+      en: EN
+      es: ES
+    name:
+      en: English
+      es: Español
+  authentication:
+    login_label: Email
+  varieties:
+    index:
+      new_action: Add Variety
+  activemodel:
+    models:
+      staff_invitation: Team member
+    attributes:
+      staff_invitation:
+        name: Name
+        email: Email
+        temporary_password: Temporary password
+        language: Language
+    errors:
+      models:
+        staff_invitation:
+          attributes:
+            email:
+              already_on_a_team: belongs to someone who is already on a grower's team
+  accounts:
+    show:
+      team:
+        heading: Team · %{grower}
+        add: Add field staff
+        remove: Remove
+        remove_confirmation: Remove %{name} from the team?
+        remove_description: They will no longer see this grower's farms and crops. Harvests and scans they recorded stay.
+    team_members:
+      new:
+        title: Add field staff
+        heading: Add field staff
+        description: They join %{grower} as field staff and can record harvests and scans.
+        errors: Please correct the highlighted fields
+        temporary_password_hint: At least %{minimum} characters. Share it with them; they can change it from their Account page. Not needed if they already have a FlorIA account.
+        submit: Add to team
+        cancel: Cancel
+      create:
+        success: "%{name} joined the team."
+      destroy:
+        success: "%{name} was removed from the team."

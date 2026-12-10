@@ -1,0 +1,30 @@
+<%# locals: (greenhouse:, heading_tag: :h2, dom_prefix: :list) %>
+<li id="<%= dom_id(greenhouse, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <%= content_tag heading_tag, class: "record-list-title" do %>
+        <% if allowed_to?(:read?, greenhouse, with: GreenhousePolicy) %>
+          <%= link_to greenhouse.identifier, greenhouse_path(greenhouse), class: "record-link" %>
+        <% else %>
+          <%= greenhouse.identifier %>
+        <% end %>
+      <% end %>
+      <% beds = greenhouse.beds.sort_by(&:identifier) %>
+      <% if beds.any? %>
+        <ul class="greenhouse-beds" aria-label="<%= t("farms.greenhouses.beds_in", greenhouse: greenhouse.identifier) %>">
+          <% beds.each do |bed| %>
+            <li>
+              <% if allowed_to?(:read?, bed, with: BedPolicy) %>
+                <%= link_to bed.identifier, bed_path(bed) %>
+              <% else %>
+                <%= bed.identifier %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm text-muted-foreground"><%= t("farms.greenhouses.no_beds") %></p>
+      <% end %>
+    </section>
+  </div>
+</li>

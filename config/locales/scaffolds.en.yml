@@ -1,0 +1,546 @@
+---
+en:
+  activerecord:
+    models:
+      user: User
+      grower: Grower
+      membership: Team member
+      farm: Farm
+      greenhouse: Greenhouse
+      bed: Bed
+      variety: Variety
+      crop: Crop
+      forecast: Forecast
+      harvest: Harvest
+      scan: Scan
+      scan_photo: Scan photo
+    attributes:
+      user:
+        name: Name
+        language: Language
+        admin: FlorIA admin
+        memberships: Memberships
+        recorded_harvests: Recorded harvests
+        captured_scans: Captured scans
+      grower:
+        name: Name
+        memberships: Team
+        farms: Farms
+        varieties: Varieties
+      membership:
+        role: Role
+        grower: Grower
+        grower_id: Grower
+        user: Person
+        user_id: Person
+        user_email: Person email
+      farm:
+        name: Name
+        location: Location
+        lat: Latitude
+        lon: Longitude
+        grower: Grower
+        grower_id: Grower
+        greenhouses: Greenhouses
+      greenhouse:
+        identifier: Name
+        farm: Farm
+        farm_id: Farm
+        beds: Beds
+      bed:
+        identifier: Bed
+        area_m2: Area (m²)
+        greenhouse: Greenhouse
+        greenhouse_id: Greenhouse
+        crops: Crops
+      variety:
+        name: Name
+        flower_type: Flower
+        color: Color
+        notes: Notes
+        grower: Grower
+        grower_id: Grower
+        crops: Plantings
+      crop:
+        planting_date: Planting date
+        ending_date: Expected end of harvest
+        planted_area_m2: Planted area (m²)
+        notes: Notes
+        bed: Bed
+        bed_id: Bed
+        variety: Variety
+        variety_id: Variety
+        forecasts: Forecasts
+        harvests: Harvests
+        scans: Scans
+      forecast:
+        target_week: Week of
+        stems_p10: Low (P10)
+        stems_p50: Expected stems (P50)
+        stems_p90: High (P90)
+        issued_on: Issued on
+        model_version: Model version
+        crop: Crop
+        crop_id: Crop
+      harvest:
+        harvest_date: Harvest date
+        grade: Grade
+        stems: Stems cut
+        notes: Notes
+        crop: Crop
+        crop_id: Crop
+        recorded_by: Recorded by
+        recorded_by_id: Recorded by
+      scan:
+        captured_at: Captured at
+        source: Source
+        status: Status
+        stems_ready_to_cut: Stems ready to cut
+        stage_counts: Counts by stage
+        model_version: Model version
+        notes: Notes
+        crop: Crop
+        crop_id: Crop
+        captured_by: Captured by
+        captured_by_id: Captured by
+        photos: Photos
+      scan_photo:
+        image: Photo
+        caption: Caption
+        scan: Scan
+        scan_id: Scan
+        created_at: Created at
+  enums:
+    user:
+      language:
+        en: English
+        es: Español
+    membership:
+      role:
+        owner: Owner
+        staff: Field staff
+    harvest:
+      grade:
+        premium: Premium
+        standard: Standard
+        seconds: Seconds
+    scan:
+      source:
+        phone: Phone
+        tablet: Tablet
+        drone: Drone
+        fixed_camera: Fixed camera
+      status:
+        uploaded: Waiting for analysis
+        processing: Analyzing
+        processed: Analyzed
+        failed: Analysis failed
+  helpers:
+    submit:
+      grower:
+        create: Create Grower
+        update: Update Grower
+      membership:
+        create: Create Team member
+        update: Update Team member
+      farm:
+        create: Create Farm
+        update: Update Farm
+      greenhouse:
+        create: Create Greenhouse
+        update: Update Greenhouse
+      bed:
+        create: Create Bed
+        update: Update Bed
+      variety:
+        create: Create Variety
+        update: Update Variety
+      crop:
+        create: Create Crop
+        update: Update Crop
+      forecast:
+        create: Create Forecast
+        update: Update Forecast
+      harvest:
+        create: Create Harvest
+        update: Update Harvest
+      scan:
+        create: Create Scan
+        update: Update Scan
+      scan_photo:
+        create: Create Scan photo
+  shared:
+    values:
+      missing: Not set
+    pagination:
+      label: Pagination
+      empty:
+        heading: That page is empty
+        body: Return to the first page to keep browsing this collection.
+        action: Back to the first page
+  growers:
+    index:
+      title: Growers
+      heading: Growers
+      empty: No growers yet
+      new_action: Add Grower
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    grower:
+      back: All growers
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Grower?
+      delete_description: Deleting this grower also deletes its team. This action
+        cannot be undone.
+    new:
+      title: New Grower
+      heading: New Grower
+    edit:
+      title: Edit Grower
+      heading: Edit Grower
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    create:
+      success: Grower created.
+    update:
+      success: Grower updated.
+    destroy:
+      success: Grower “%{descriptor}” deleted.
+    farms:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No farms yet
+        add: Add %{entity}
+      new:
+        title: New Farm
+        heading: New Farm
+      create:
+        success: Farm created.
+    varieties:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No varieties yet
+        add: Add %{entity}
+      new:
+        title: New Variety
+        heading: New Variety
+      create:
+        success: Variety created.
+    memberships:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Team member
+        heading: New Team member
+      create:
+        success: Team member created.
+  memberships:
+    show:
+      title: "%{descriptor}"
+    membership:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Team member?
+    edit:
+      title: Edit Team member
+      heading: Edit Team member
+    edit_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    new_grower_form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Team member updated.
+    destroy:
+      success: Team member deleted.
+  farms:
+    index:
+      title: Farms
+      heading: Farms
+      empty: No farms yet
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    farm:
+      back: All farms
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Farm?
+    edit:
+      title: Edit Farm
+      heading: Edit Farm
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Farm updated.
+    destroy:
+      success: Farm “%{descriptor}” deleted.
+    greenhouses:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No greenhouses yet
+        add: Add %{entity}
+      new:
+        title: New Greenhouse
+        heading: New Greenhouse
+      create:
+        success: Greenhouse created.
+  greenhouses:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    greenhouse:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Greenhouse?
+    edit:
+      title: Edit Greenhouse
+      heading: Edit Greenhouse
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Greenhouse updated.
+    destroy:
+      success: Greenhouse “%{descriptor}” deleted.
+    beds:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No beds yet
+        add: Add %{entity}
+      new:
+        title: New Bed
+        heading: New Bed
+      create:
+        success: Bed created.
+  beds:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    bed:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Bed?
+    edit:
+      title: Edit Bed
+      heading: Edit Bed
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Bed updated.
+    destroy:
+      success: Bed “%{descriptor}” deleted.
+    crops:
+      crop:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No crops yet
+        add: Add %{entity}
+      new:
+        title: New Crop
+        heading: New Crop
+      create:
+        success: Crop created.
+  varieties:
+    index:
+      title: Varieties
+      heading: Varieties
+      empty: No varieties yet
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+    variety:
+      back: All varieties
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Variety?
+    edit:
+      title: Edit Variety
+      heading: Edit Variety
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Variety updated.
+    destroy:
+      success: Variety “%{descriptor}” deleted.
+    crops:
+      crop:
+        view: View
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+  crops:
+    index:
+      title: Crops
+      heading: Crops
+      empty: No crops yet
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    crop:
+      back: All crops
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Crop?
+      delete_description: Deleting this crop also deletes its forecasts and scans.
+        This action cannot be undone.
+    edit:
+      title: Edit Crop
+      heading: Edit Crop
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Crop updated.
+    destroy:
+      success: Crop deleted.
+    list_item:
+      view: View
+    forecasts:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No forecasts yet
+        add: Add %{entity}
+      new:
+        title: New Forecast
+        heading: New Forecast
+      create:
+        success: Forecast created.
+    harvests:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No harvests yet
+        add: Add %{entity}
+      new:
+        title: New Harvest
+        heading: New Harvest
+      create:
+        success: Harvest created.
+    scans:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: No scans yet
+        add: Add %{entity}
+      new:
+        title: New Scan
+        heading: New Scan
+      create:
+        success: Scan created.
+  forecasts:
+    show:
+      title: "%{descriptor}"
+    forecast:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Forecast?
+    edit:
+      title: Edit Forecast
+      heading: Edit Forecast
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Forecast updated.
+    destroy:
+      success: Forecast deleted.
+  harvests:
+    show:
+      title: "%{descriptor}"
+    harvest:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Harvest?
+    edit:
+      title: Edit Harvest
+      heading: Edit Harvest
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Harvest updated.
+    destroy:
+      success: Harvest deleted.
+  scans:
+    show:
+      title: "%{descriptor}"
+      collections:
+        empty: No %{collection} yet.
+        view_more: View more…
+        add: Add %{entity}
+    scan:
+      edit_action: Edit
+      delete_action: Delete
+      delete_confirmation: Delete this Scan?
+      delete_description: Deleting this scan also deletes its photos. This action
+        cannot be undone.
+    edit:
+      title: Edit Scan
+      heading: Edit Scan
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    update:
+      success: Scan updated.
+    destroy:
+      success: Scan deleted.
+    photos:
+      index:
+        title: "%{collection} for %{parent}"
+        back: Back to %{parent}
+        empty: Nothing in %{collection} yet
+        add: Add %{entity}
+      new:
+        title: New Scan photo
+        heading: New Scan photo
+      create:
+        success: Scan photo created.
+  scan_photos:
+    show:
+      title: "%{descriptor}"
+    scan_photo:
+      delete_action: Delete
+      delete_confirmation: Delete this Scan photo?
+    form:
+      errors: Please correct the highlighted fields
+      cancel: Cancel
+    destroy:
+      success: Scan photo deleted.
+    list_item:
+      view: View

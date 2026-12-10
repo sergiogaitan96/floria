@@ -1,0 +1,7 @@
+<% descriptor = l(@harvest.harvest_date, format: :long) %>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "harvest", harvest: @harvest %>
+
+</section>

@@ -1,0 +1,40 @@
+<%
+  descriptor = if allowed_to?(:read?, @crop.variety, with: VarietyPolicy)
+    @crop.variety.name
+  else
+    Crop.model_name.human
+  end
+%>
+<% collection_title = t(".title", collection: Crop.human_attribute_name(:forecasts), parent: descriptor) %>
+<% content_for :title, collection_title %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="record-header">
+      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
+      <div class="record-toolbar">
+        <div class="content-actions flex-nowrap">
+          <%= render "shared/ui/back", url: crop_path(@crop), label: t(".back", parent: descriptor) %>
+          <% if @can_create_forecasts %>
+            <%= link_to t(".add", entity: Forecast.model_name.human), new_crop_forecast_path(@crop), class: "btn" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @forecasts.load.any? %>
+        <ul class="item-group record-list" aria-label="<%= Crop.human_attribute_name(:forecasts) %>">
+          <%= render partial: "forecasts/list_item", collection: @forecasts, as: :forecast,
+            locals: {dom_prefix: dom_id(@crop, :forecasts)} %>
+        </ul>
+        <%= render "shared/pagination", pagy: @pagy %>
+      <% elsif @pagy.count.positive? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: crop_forecasts_path(@crop) %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty", collection: Crop.human_attribute_name(:forecasts)) %>
+      <% end %>
+    </section>
+  </article>
+</section>

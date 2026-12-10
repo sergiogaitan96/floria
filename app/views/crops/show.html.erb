@@ -1,0 +1,116 @@
+<%
+  descriptor = if allowed_to?(:read?, @crop.variety, with: VarietyPolicy)
+    @crop.variety.name
+  else
+    Crop.model_name.human
+  end
+%>
+<% content_for :title, t(".title", descriptor: descriptor) %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <%= render "crop", crop: @crop %>
+  <%= render "yields/forecast_vs_actual", weeks: @weeks, scale: @weeks_scale,
+    heading_id: "forecast-vs-actual", latest_scan: @latest_analyzed_scan %>
+  <section class="card scaffold-card" aria-labelledby="forecasts-collection">
+    <header>
+      <h2 id="forecasts-collection"><%= Crop.human_attribute_name(:forecasts) %></h2>
+      <div class="content-actions">
+        <% if @can_create_forecasts %>
+          <%= link_to t(".collections.add", entity: Forecast.model_name.human), new_crop_forecast_path(@crop), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @forecasts.any? %>
+        <ul class="item-group record-list" aria-label="<%= Crop.human_attribute_name(:forecasts) %>">
+          <%= render partial: "forecasts/list_item", collection: @forecasts, as: :forecast,
+            locals: {dom_prefix: dom_id(@crop, :forecasts)} %>
+          <% if @forecasts_pagy.next %>
+            <li>
+              <%= link_to crop_forecasts_path(@crop), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Crop.human_attribute_name(:forecasts)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="harvests-collection">
+    <header>
+      <h2 id="harvests-collection"><%= Crop.human_attribute_name(:harvests) %></h2>
+      <div class="content-actions">
+        <% if @can_create_harvests %>
+          <%= link_to t(".collections.add", entity: Harvest.model_name.human), new_crop_harvest_path(@crop), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @harvests.any? %>
+        <ul class="item-group record-list" aria-label="<%= Crop.human_attribute_name(:harvests) %>">
+          <%= render partial: "harvests/list_item", collection: @harvests, as: :harvest,
+            locals: {dom_prefix: dom_id(@crop, :harvests)} %>
+          <% if @harvests_pagy.next %>
+            <li>
+              <%= link_to crop_harvests_path(@crop), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Crop.human_attribute_name(:harvests)) %></p>
+      <% end %>
+    </section>
+  </section>
+  <section class="card scaffold-card" aria-labelledby="scans-collection">
+    <header>
+      <h2 id="scans-collection"><%= Crop.human_attribute_name(:scans) %></h2>
+      <div class="content-actions">
+        <% if @can_create_scans %>
+          <%= link_to t(".collections.add", entity: Scan.model_name.human), new_crop_scan_path(@crop), class: "btn" %>
+        <% end %>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @scans.any? %>
+        <ul class="item-group record-list" aria-label="<%= Crop.human_attribute_name(:scans) %>">
+          <%= render partial: "scans/list_item", collection: @scans, as: :scan,
+            locals: {dom_prefix: dom_id(@crop, :scans)} %>
+          <% if @scans_pagy.next %>
+            <li>
+              <%= link_to crop_scans_path(@crop), class: "item record-list-item" do %>
+                <section>
+                  <span class="record-list-title"><%= t(".collections.view_more") %></span>
+                </section>
+                <aside aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0 text-muted-foreground" focusable="false">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </aside>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="p-6 text-sm text-muted-foreground"><%= t(".collections.empty", collection: Crop.human_attribute_name(:scans)) %></p>
+      <% end %>
+    </section>
+  </section>
+</section>

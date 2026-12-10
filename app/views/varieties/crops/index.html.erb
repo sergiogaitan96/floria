@@ -1,0 +1,31 @@
+<% descriptor = @variety.name %>
+<% collection_title = t(".title", collection: Variety.human_attribute_name(:crops), parent: descriptor) %>
+<% content_for :title, collection_title %>
+
+<section class="page-section content-detail hotwire-native:py-6">
+  <article class="card scaffold-card">
+    <header class="record-header">
+      <%= render "shared/ui/page_heading", title: collection_title, hide_in_native: true %>
+      <div class="record-toolbar">
+        <div class="content-actions flex-nowrap">
+          <%= render "shared/ui/back", url: variety_path(@variety), label: t(".back", parent: descriptor) %>
+        </div>
+      </div>
+    </header>
+    <section class="record-list-body">
+      <% if @crops.load.any? %>
+        <ul class="item-group record-list" aria-label="<%= Variety.human_attribute_name(:crops) %>">
+          <%= render partial: "varieties/crops/crop", collection: @crops,
+            locals: {dom_prefix: dom_id(@variety, :crops)} %>
+        </ul>
+        <%= render "shared/pagination", pagy: @pagy %>
+      <% elsif @pagy.count.positive? %>
+        <%= render "shared/ui/empty_state", title: t("shared.pagination.empty.heading"),
+          description: t("shared.pagination.empty.body"),
+          action_label: t("shared.pagination.empty.action"), action_path: variety_crops_path(@variety) %>
+      <% else %>
+        <%= render "shared/ui/empty_state", title: t(".empty", collection: Variety.human_attribute_name(:crops)) %>
+      <% end %>
+    </section>
+  </article>
+</section>

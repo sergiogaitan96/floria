@@ -1,0 +1,26 @@
+<%# locals: (variety:, dom_prefix: :list) %>
+<li id="<%= dom_id(variety, dom_prefix) %>" class="@container">
+  <div class="item record-list-item">
+    <section>
+      <dl class="record-details record-list-details grid grid-cols-1 gap-3 space-y-0 @md:grid-cols-3">
+        <div>
+          <dt><%= Variety.human_attribute_name(:name) %></dt>
+          <dd class="whitespace-pre-wrap">
+        <% if allowed_to?(:read?, variety, with: VarietyPolicy) %>
+          <%= link_to variety.name, variety_path(variety), class: "record-link" %>
+        <% else %>
+          <%= variety.name %>
+        <% end %></dd>
+        </div>
+        <div>
+          <dt><%= Variety.human_attribute_name(:flower_type) %></dt>
+          <dd class="whitespace-pre-wrap"><%= variety.flower_type %></dd>
+        </div>
+        <div>
+          <dt><%= Variety.human_attribute_name(:color) %></dt>
+          <dd class="whitespace-pre-wrap"><%= variety.color %></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</li>

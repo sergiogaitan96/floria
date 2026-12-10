@@ -1,0 +1,23 @@
+---
+es:
+  shared:
+    main_navigation:
+      account: Cuenta
+  accounts:
+    show:
+      title: Cuenta
+      heading: Cuenta
+      identifier_label: Correo electrónico
+      edit_action: Editar datos
+    credential_actions:
+      change_email: Cambiar correo
+      change_password: Cambiar contraseña
+    edit:
+      title: Editar los datos de la cuenta
+      heading: Editar los datos de la cuenta
+    form:
+      submit: Guardar cambios
+      cancel: Cancelar
+      errors: 'Corrige lo siguiente:'
+    update:
+      success: Tus datos se actualizaron.

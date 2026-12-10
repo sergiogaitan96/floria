@@ -1,0 +1,41 @@
+<% content_for :title, t(".title") %>
+
+<section class="page-section content-narrow">
+  <article class="card scaffold-card">
+    <header>
+      <%= render "shared/ui/page_heading", title: t(".heading"), description: t(".description", grower: @invitation.grower.name) %>
+    </header>
+    <section class="scaffold-form @container">
+      <%= form_with model: @invitation, scope: :staff_invitation, url: account_team_members_path,
+        html: {novalidate: true}, class: "space-y-6" do |form| %>
+        <%= render "shared/ui/form_errors", errors: @invitation.errors,
+          field_ids: {name: form.field_id(:name), email: form.field_id(:email),
+                      temporary_password: form.field_id(:temporary_password), language: form.field_id(:language)},
+          title: t(".errors"), id: form.field_id(:errors) %>
+
+        <%= render "shared/ui/field", form:, attribute: :name do |aria| %>
+          <%= form.label :name, class: "label" %>
+          <%= form.text_field :name, class: "input w-full", autocomplete: "off", aria: %>
+        <% end %>
+        <%= render "shared/ui/field", form:, attribute: :email do |aria| %>
+          <%= form.label :email, class: "label" %>
+          <%= form.email_field :email, required: true, class: "input w-full", autocomplete: "off", aria: %>
+        <% end %>
+        <%= render "shared/ui/field", form:, attribute: :temporary_password do |aria| %>
+          <%= form.label :temporary_password, class: "label" %>
+          <%= form.text_field :temporary_password, class: "input w-full", autocomplete: "new-password", aria: %>
+          <p class="text-sm text-muted-foreground"><%= t("accounts.team_members.new.temporary_password_hint", minimum: StaffInvitation::MINIMUM_PASSWORD_LENGTH) %></p>
+        <% end %>
+        <%= render "shared/ui/field", form:, attribute: :language do |aria| %>
+          <%= form.label :language, class: "label" %>
+          <%= form.select :language, User.languages.keys.map { |language| [t("enums.user.language.#{language}"), language] }, {}, {class: "select w-full", aria:} %>
+        <% end %>
+
+        <div class="form-actions">
+          <%= form.button t(".submit"), class: "btn", data: {size: "lg"} %>
+          <%= link_to t(".cancel"), account_path, class: "btn", data: {variant: "ghost", size: "lg"} %>
+        </div>
+      <% end %>
+    </section>
+  </article>
+</section>
