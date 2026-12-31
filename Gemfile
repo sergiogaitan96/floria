@@ -47,22 +47,22 @@ gem "bootsnap", require: false
 
 # Account authentication.
 gem "bcrypt", "~> 3.1", require: false
-gem "rodauth-rails", "~> 2.2.0"
-gem "rodauth-i18n", "~> 0.11.0"
-gem "rails-i18n", "~> 8.1.0"
+gem "rodauth-rails", "~> 2.2.4"
+gem "rodauth-i18n", "~> 0.11.1"
+gem "rails-i18n", "~> 8.1.2"
 gem "sequel-activerecord_connection", "~> 2.0.0", require: false
 
 # Cloudinary Active Storage service for image and attachment Fields.
-gem "cloudinary", "2.4.5"
+gem "cloudinary", "2.4.6"
 
 # Resend sends production mail through its HTTP API (config/initializers/resend.rb).
-gem "resend", "1.19.0"
+gem "resend", "1.25.0"
 
 # Policy authorization for admitted protected web surfaces.
-gem "action_policy", "~> 0.7.8"
+gem "action_policy", "~> 0.7.9"
 
 group :development, :test do
-  gem "rspec-rails", "8.1.0"
+  gem "rspec-rails", "8.1.1"
   gem "factory_bot_rails", "6.5.1"
 
   # Report association N+1 queries in development and fail exercised test paths.
